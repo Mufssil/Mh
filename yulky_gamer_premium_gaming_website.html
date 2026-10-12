@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yulky Gamer | Minecraft Gaming &amp; Adventures</title>
+    <meta name="description" content="Official website of Yulky Gamer. Watch Minecraft survival adventures, insane challenges, redstone experiments, and explore community resources.">
+    <meta property="og:title" content="Yulky Gamer | Minecraft Gaming &amp; Adventures">
+    <meta property="og:description" content="Explore Minecraft worlds, official videos, YouTube Shorts, and vetted mods &amp; resource packs with Yulky Gamer.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23FF0033'/><path d='M8 8 L16 18 L24 8 M16 18 L16 26' stroke='%2300E5FF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+
+    <!-- Typography: Orbitron, Rajdhani, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Poppins:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Three.js Library for Realistic 3D Voxel Rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: '#050505',
+                        brandSurface: '#0E0E12',
+                        brandCard: '#101014',
+                        brandCardLight: '#16161C',
+                        brandRed: '#FF0033',
+                        brandRedGlow: 'rgba(255, 0, 51, 0.45)',
+                        brandCyan: '#00E5FF',
+                        brandCyanGlow: 'rgba(0, 229, 255, 0.4)',
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-red': '0 0 25px rgba(255, 0, 51, 0.45)',
+                        'neon-cyan': '0 0 25px rgba(0, 229, 255, 0.45)',
+                        'glass-edge': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            font-family: 'Rajdhani', sans-serif;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 0, 51, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 65%, rgba(0, 229, 255, 0.07) 0%, transparent 50%),
+                radial-gradient(circle at 50% 90%, rgba(255, 0, 51, 0.05) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(16, 16, 20, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(255, 0, 51, 0.55);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px -10px rgba(255, 0, 51, 0.35);
+        }
+
+        .gaming-grid-bg {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        .pixel-badge {
+            clip-path: polygon(
+                0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px,
+                100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px)
+            );
+        }
+
+        /* Voxel floating sword animation */
+        @keyframes swordBob {
+            0%, 100% {
+                transform: translateY(0px) rotate(-12deg) scale(1);
+                filter: drop-shadow(0 0 28px rgba(0, 229, 255, 0.6)) drop-shadow(0 0 45px rgba(255, 0, 51, 0.45));
+            }
+            50% {
+                transform: translateY(-18px) rotate(-10deg) scale(1.03);
+                filter: drop-shadow(0 0 38px rgba(0, 229, 255, 0.85)) drop-shadow(0 0 60px rgba(255, 0, 51, 0.65));
+            }
+        }
+        .animate-sword {
+            animation: swordBob 5s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        /* Horizontal scroll hides scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C1C24;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 0, 51, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF0033;
+        }
+    </style>
+</head>
+<body class="selection:bg-brandRed selection:text-white">
+
+    <script>
+        /**
+         * =========================================================================
+         * CENTRALIZED SITE CONFIGURATION - YULKY GAMER (PREMIUM V2)
+         * Channel & Content links directly bound to @BESTERGAMERZ99
+         * =========================================================================
+         */
+        window.YULKY_CONFIG = {
+            brandName: "YULKY GAMER",
+            handle: "@BESTERGAMERZ99",
+            tagline: "Minecraft Adventures. Epic Challenges. Unlimited Imagination.",
+            youtubeChannelUrl: "https://www.youtube.com/@BESTERGAMERZ99",
+            youtubeSubscribeUrl: "https://www.youtube.com/@BESTERGAMERZ99?sub_confirmation=1",
+            instagramUrl: "https://www.instagram.com",
+            discordUrl: "https://discord.com",
+            businessEmail: "smartgamerz997@gmail.com",
+
+            // Exact Long-Form Videos (Supplied by Creator)
+            longFormVideos: [
+                {
+                    id: "ryi4ZWwvjWM",
+                    title: "FIRST DAY in Minecraft BATTLE PIE! Server Itna HARD Hoga Socha Nahi Tha… 💀🔥Episode #1",
+                    url: "https://youtu.be/ryi4ZWwvjWM",
+                    tag: "Battle Pie &bull; Ep 1",
+                    badge: "FEATURED",
+                    description: "Our brutal first day on the competitive Minecraft Battle Pie server! Surviving cut-throat encounters, securing starter gear, and enduring extreme difficulty."
+                },
+                {
+                    id: "tdsB8MJLGEk",
+                    title: "Minecraft Survival Series EP1 – First Day Survival | Best Hindi Survival Gameplay |",
+                    url: "https://youtu.be/tdsB8MJLGEk",
+                    tag: "Survival Series",
+                    badge: "SERIES PREMIERE",
+                    description: "The journey begins! Starting from zero, conquering the night mobs, establishing our main shelter, and laying down the foundation for an epic survival saga."
+                },
+                {
+                    id: "qJmtVO56jcc",
+                    title: "Can I Survive Minecraft's Most Impossible Parkour?",
+                    url: "https://youtu.be/qJmtVO56jcc",
+                    tag: "Parkour Challenge",
+                    badge: "CHALLENGE",
+                    description: "Taking on the world's most agonizing obstacle course: neo jumps, head-hitters, ladder clutches, and high-altitude void leaps."
+                }
+            ],
+
+            // Exact YouTube Shorts (Supplied by Creator)
+            shortsList: [
+                {
+                    id: "UbfZyHipy0k",
+                    title: "TNT + Creeper bhi fail 😳 ye wall kaise? #minecraft #gaming #minecraftbuilding #funny",
+                    url: "https://youtube.com/shorts/UbfZyHipy0k",
+                    tag: "Secret Wall Defense"
+                },
+                {
+                    id: "o6W5iSGvDtE",
+                    title: "Creeper Ki Awaaz Kaise Record Hui? 😳 Minecraft Mobs Sound Secret!#minecraft #secret",
+                    tag: "Mob Sound Secret"
+                },
+                {
+                    id: "Dvt7wVHrdmc",
+                    title: "Ye Minecraft Mob DAMAGE Hi Nahi Leta 😳 | Time Freeze Proof",
+                    url: "https://youtube.com/shorts/Dvt7wVHrdmc",
+                    tag: "Immortal Mob Test"
+                },
+                {
+                    id: "7uMlkKfCztM",
+                    title: "Minecraft Prison Escape in 60 Seconds 😳 | Stuck in Jail! #Shorts",
+                    url: "https://youtube.com/shorts/7uMlkKfCztM",
+                    tag: "60s Prison Escape"
+                }
+            ],
+
+            // Modrinth Resource Hub Cards
+            resourceHub: [
+                {
+                    title: "Mods",
+                    desc: "Discover Minecraft mods and gameplay enhancements.",
+                    link: "https://modrinth.com/mods",
+                    icon: "fa-solid fa-puzzle-piece",
+                    tag: "Modifications",
+                    color: "brandCyan"
+                },
+                {
+                    title: "Resource Packs",
+                    desc: "Explore textures, visual improvements, and resource packs.",
+                    link: "https://modrinth.com/resourcepacks",
+                    icon: "fa-solid fa-paintbrush",
+                    tag: "Visuals & UI",
+                    color: "brandRed"
+                },
+                {
+                    title: "Minecraft Maps",
+                    desc: "Discover adventure maps, survival worlds, and custom Minecraft maps.",
+                    link: "https://modrinth.com/discover/maps",
+                    icon: "fa-solid fa-map-location-dot",
+                    tag: "Custom Worlds",
+                    color: "brandCyan"
+                },
+                {
+                    title: "Add-ons & More",
+                    desc: "Explore additional Minecraft community content and creators.",
+                    link: "https://modrinth.com",
+                    icon: "fa-solid fa-cubes",
+                    tag: "Community Plugins",
+                    color: "brandRed"
+                }
+            ],
+
+            // Official Minecraft Game Sources
+            officialAccess: {
+                pc: {
+                    title: "PC / Mac Edition",
+                    desc: "Experience Java and Bedrock Editions with cross-platform play, extensive modding support, and official launchers for Windows, macOS, and Linux.",
+                    note: "Official Minecraft Launcher via Mojang & Xbox Studios. Pricing and system requirements depend on official store.",
+                    link: "https://www.minecraft.net/download",
+                    buttonText: "GET MINECRAFT FOR PC"
+                },
+                mobile: {
+                    title: "Mobile (Android / iOS)",
+                    desc: "Build, craft, and survive on the go. Official Bedrock Edition for smartphones and tablets with touch and controller controls.",
+                    note: "Direct links to Google Play and Apple App Store are available through the official Minecraft website. Beware of unverified third-party APKs.",
+                    link: "https://www.minecraft.net/",
+                    buttonText: "EXPLORE MINECRAFT MOBILE"
+                }
+            }
+        };
+
+        // Helper: Generate robust YouTube thumbnail fallback chain
+        function getYouTubeThumb(videoId, quality = 'maxresdefault') {
+            return `https://img.youtube.com/vi/${videoId}/${quality}.jpg`;
+        }
+        function handleThumbError(imgEl, videoId) {
+            if (imgEl.src.includes('maxresdefault')) {
+                imgEl.src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+            } else if (imgEl.src.includes('hqdefault')) {
+                imgEl.src = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
+            }
+        }
+    </script>
+
+    <!-- 1. NAVIGATION BAR -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 px-4 sm:px-8 border-b border-white/5 bg-brandDark/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Badge -->
+            <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+                <div class="bg-brandRed text-white px-3.5 py-1.5 font-orbitron font-extrabold tracking-wider text-sm sm:text-base rounded-md pixel-badge shadow-neon-red flex items-center gap-2 group-hover:scale-105 transition-transform">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                    <span>YULKY GAMER</span>
+                </div>
+                <div class="hidden md:flex flex-col">
+                    <span class="font-orbitron font-bold text-xs tracking-wider text-gray-400 group-hover:text-brandCyan transition-colors">@BESTERGAMERZ99</span>
+                    <span class="text-[10px] text-gray-500 uppercase tracking-wider font-poppins">Official Creator Hub</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center space-x-1 font-poppins text-xs xl:text-sm font-semibold tracking-wider">
+                <a href="#hero" class="px-3 py-1.5 text-gray-300 hover:text-brandCyan hover:bg-white/5 rounded-md transition-all">HOME</a>
+                <a href="#about" class="px-3 py-1.5 text-gray-300 hover:text-brandCyan hover:bg-white/5 rounded-md transition-all">ABOUT</a>
+                <a href="#featured" class="px-3 py-1.5 text-gray-300 hover:text-brandCyan hover:bg-white/5 rounded-md transition-all">FEATURED</a>
+                <a href="#latest-videos" class="px-3 py-1.5 text-gray-300 hover:text-brandCyan hover:bg-white/5 rounded-md transition-all">LATEST VIDEOS</a>
+                <a href="#shorts-arena" class="px-3 py-1.5 text-gray-300 hover:text-brandCyan hover:bg-white/5 rounded-md transition-all">SHORTS ARENA</a>
+                <a href="#resources" class="px-3 py-1.5 text-gray-300 hover:text-brandCyan hover:bg-white/5 rounded-md transition-all">RESOURCES</a>
+                <a href="#get-minecraft" class="px-3 py-1.5 text-gray-300 hover:text-brandCyan hover:bg-white/5 rounded-md transition-all">GET MINECRAFT</a>
+                <a href="#ai-forge" class="px-3 py-1.5 text-brandCyan hover:text-white hover:bg-brandCyan/10 rounded-md transition-all flex items-center gap-1.5 border border-brandCyan/30">
+                    <i class="fa-solid fa-wand-magic-sparkles text-brandCyan text-[11px] animate-pulse"></i>
+                    <span>AI LAB</span>
+                </a>
+                <a href="#community" class="px-3 py-1.5 text-gray-300 hover:text-brandCyan hover:bg-white/5 rounded-md transition-all">COMMUNITY</a>
+            </nav>
+
+            <!-- Channel CTAs -->
+            <div class="hidden sm:flex items-center gap-2.5">
+                <a href="https://www.youtube.com/@BESTERGAMERZ99" target="_blank" rel="noopener noreferrer" title="Visit YouTube Channel" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-brandRed hover:border-brandRed/40 transition-all hover:scale-105">
+                    <i class="fa-brands fa-youtube text-lg text-red-500"></i>
+                </a>
+                <a href="https://www.youtube.com/@BESTERGAMERZ99?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="relative group overflow-hidden px-4 py-2 rounded-lg bg-gradient-to-r from-brandRed to-red-700 text-white font-poppins font-bold text-xs tracking-wider uppercase shadow-neon-red hover:shadow-brandRed/60 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-bell text-xs group-hover:rotate-12 transition-transform"></i>
+                    <span>SUBSCRIBE</span>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 glass-panel rounded-xl p-4 flex flex-col gap-2 font-poppins text-sm">
+            <a href="#hero" class="mobile-nav-link py-2 px-3 rounded text-gray-300 hover:text-brandCyan hover:bg-white/5">HOME</a>
+            <a href="#about" class="mobile-nav-link py-2 px-3 rounded text-gray-300 hover:text-brandCyan hover:bg-white/5">ABOUT YULKY</a>
+            <a href="#featured" class="mobile-nav-link py-2 px-3 rounded text-gray-300 hover:text-brandCyan hover:bg-white/5">FEATURED GAMEPLAY</a>
+            <a href="#latest-videos" class="mobile-nav-link py-2 px-3 rounded text-gray-300 hover:text-brandCyan hover:bg-white/5">LATEST VIDEOS</a>
+            <a href="#shorts-arena" class="mobile-nav-link py-2 px-3 rounded text-gray-300 hover:text-brandCyan hover:bg-white/5">SHORTS ARENA</a>
+            <a href="#resources" class="mobile-nav-link py-2 px-3 rounded text-gray-300 hover:text-brandCyan hover:bg-white/5">MINECRAFT RESOURCES</a>
+            <a href="#get-minecraft" class="mobile-nav-link py-2 px-3 rounded text-gray-300 hover:text-brandCyan hover:bg-white/5">GET MINECRAFT</a>
+            <a href="#ai-forge" class="mobile-nav-link py-2 px-3 rounded text-brandCyan hover:text-white hover:bg-brandCyan/10 font-bold flex items-center gap-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> AI LAB &amp; QUEST FORGE
+            </a>
+            <a href="#community" class="mobile-nav-link py-2 px-3 rounded text-gray-300 hover:text-brandCyan hover:bg-white/5">COMMUNITY</a>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                <a href="https://www.youtube.com/@BESTERGAMERZ99" target="_blank" class="text-xs text-gray-400 hover:text-white flex items-center gap-1.5">
+                    <i class="fa-brands fa-youtube text-red-500"></i> VISIT CHANNEL
+                </a>
+                <a href="https://www.youtube.com/@BESTERGAMERZ99?sub_confirmation=1" target="_blank" class="px-3.5 py-1.5 bg-brandRed rounded text-white text-xs font-bold uppercase tracking-wider">
+                    SUBSCRIBE
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. CINEMATIC HERO SECTION -->
+    <section id="hero" class="relative min-h-screen pt-28 pb-16 flex flex-col justify-between overflow-hidden gaming-grid-bg">
+        <!-- Floating Ambient Particle Canvas -->
+        <canvas id="ember-canvas" class="absolute inset-0 z-0 pointer-events-none w-full h-full"></canvas>
+
+        <!-- Ambient Glow Orbs -->
+        <div class="absolute top-1/4 left-5 w-96 h-96 bg-brandRed/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-5 w-96 h-96 bg-brandCyan/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Hero Left: Typography & Actions -->
+            <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-brandSurface/90 border border-brandRed/40 text-brandRed font-orbitron text-xs sm:text-sm tracking-wider uppercase mb-6 shadow-[0_0_20px_rgba(255,0,51,0.25)]">
+                    <span class="w-2 h-2 rounded-full bg-brandRed animate-ping"></span>
+                    <span>OFFICIAL GAMING REALM</span>
+                    <span class="text-gray-500 font-mono">|</span>
+                    <span class="text-brandCyan font-semibold">@BESTERGAMERZ99</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl xl:text-7xl font-orbitron font-black uppercase tracking-tight text-white leading-none mb-6">
+                    ENTER THE <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandRed via-red-400 to-brandCyan drop-shadow-[0_2px_24px_rgba(255,0,51,0.5)]">
+                        WORLD OF
+                    </span><br>
+                    <span class="text-white drop-shadow-[0_6px_20px_rgba(0,0,0,0.9)]">YULKY GAMER</span>
+                </h1>
+
+                <p class="text-lg sm:text-2xl font-rajdhani font-semibold text-gray-300 max-w-xl leading-snug mb-8 border-l-2 border-brandCyan pl-4">
+                    Minecraft Adventures. Epic Challenges. Unlimited Imagination.
+                </p>
+
+                <!-- Hero Buttons -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#latest-videos" class="px-8 py-3.5 rounded-lg bg-brandRed text-white font-poppins font-bold text-xs sm:text-sm tracking-widest uppercase shadow-neon-red hover:bg-red-600 hover:shadow-red-500/60 transition-all flex items-center gap-3 group">
+                        <span>EXPLORE VIDEOS</span>
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@BESTERGAMERZ99?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-lg glass-panel text-white border border-brandCyan/50 hover:bg-brandCyan/10 font-poppins font-bold text-xs sm:text-sm tracking-widest uppercase shadow-neon-cyan transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-youtube text-red-500 text-base"></i>
+                        <span>SUBSCRIBE ON YOUTUBE</span>
+                    </a>
+                    <a href="https://www.youtube.com/@BESTERGAMERZ99" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-lg bg-black/60 border border-white/10 text-gray-300 hover:text-white hover:border-white/20 transition-all text-xs font-poppins flex items-center gap-2" title="Go to YouTube Channel">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-brandCyan text-xs"></i>
+                        <span>VISIT CHANNEL</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Right: Supplied Diamond Pixel Sword (Faithful Recreation with Atmospheric Glow) -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center relative py-6">
+                <!-- Energy Pedestal Ring -->
+                <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-brandCyan/20 bg-gradient-to-tr from-brandRed/20 via-transparent to-brandCyan/20 blur-3xl pointer-events-none"></div>
+
+                <!-- Realistic 3D Three.js Minecraft Diamond Sword Canvas -->
+                <div class="relative w-full aspect-square max-w-[360px] sm:max-w-[420px] flex items-center justify-center">
+                    <canvas id="sword-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing z-10" title="Click and drag to rotate the 3D Minecraft Diamond Sword in 360°"></canvas>
+
+                    <!-- Interactive HUD Floating Badges & Controls -->
+                    <div class="absolute top-2 right-2 z-20 flex flex-col gap-1.5 pointer-events-auto">
+                        <button id="btn-toggle-enchant" onclick="toggleSwordEnchantment()" class="px-2.5 py-1 rounded bg-black/80 hover:bg-purple-950/80 border border-purple-500/50 hover:border-purple-400 text-purple-300 text-[10px] font-orbitron font-bold tracking-wider uppercase transition-all flex items-center gap-1.5 shadow-[0_0_15px_rgba(168,85,247,0.4)]">
+                            <i class="fa-solid fa-wand-magic-sparkles text-purple-400 text-[9px] animate-pulse"></i>
+                            <span id="enchant-label">ENCHANT GLINT</span>
+                        </button>
+                        <button onclick="resetSwordCamera()" class="px-2 py-0.5 rounded bg-black/60 hover:bg-white/10 border border-white/20 text-gray-400 hover:text-white text-[9px] font-mono tracking-wider transition-all text-center">
+                            RESET VIEW
+                        </button>
+                    </div>
+
+                    <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1.5 rounded-full bg-black/85 border border-brandCyan/40 text-brandCyan text-[11px] font-orbitron font-bold tracking-wider uppercase shadow-neon-cyan flex items-center gap-2 pointer-events-none whitespace-nowrap">
+                        <span class="w-2 h-2 rounded-full bg-brandCyan animate-ping"></span>
+                        <span id="sword-status-text">REALISTIC 3D DIAMOND SWORD</span>
+                        <span class="text-[9px] font-mono text-gray-400 tracking-normal hidden sm:inline">(DRAG TO ROTATE)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reference Style Quick-Indicator Bar -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full mt-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div class="glass-panel p-3.5 sm:p-4 rounded-xl border border-white/10 hover:border-brandRed/60 transition-all flex items-center justify-between group">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-[10px] font-mono font-bold tracking-widest text-gray-400 uppercase">SERVER RUNS</span>
+                        </div>
+                        <h4 class="font-orbitron font-bold text-white text-xs sm:text-sm group-hover:text-brandRed transition-colors">Battle Pie S1</h4>
+                        <p class="text-[11px] text-gray-400 font-rajdhani hidden sm:block">Ultra hard competitive</p>
+                    </div>
+                    <i class="fa-solid fa-shield-halved text-brandRed text-lg group-hover:scale-110 transition-transform"></i>
+                </div>
+
+                <div class="glass-panel p-3.5 sm:p-4 rounded-xl border border-white/10 hover:border-brandCyan/60 transition-all flex items-center justify-between group">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brandCyan"></span>
+                            <span class="text-[10px] font-mono font-bold tracking-widest text-gray-400 uppercase">SURVIVAL</span>
+                        </div>
+                        <h4 class="font-orbitron font-bold text-white text-xs sm:text-sm group-hover:text-brandCyan transition-colors">Hindi Survival</h4>
+                        <p class="text-[11px] text-gray-400 font-rajdhani hidden sm:block">First day to endgame</p>
+                    </div>
+                    <i class="fa-solid fa-gamepad text-brandCyan text-lg group-hover:scale-110 transition-transform"></i>
+                </div>
+
+                <div class="glass-panel p-3.5 sm:p-4 rounded-xl border border-white/10 hover:border-brandRed/60 transition-all flex items-center justify-between group">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brandRed"></span>
+                            <span class="text-[10px] font-mono font-bold tracking-widest text-gray-400 uppercase">CHALLENGES</span>
+                        </div>
+                        <h4 class="font-orbitron font-bold text-white text-xs sm:text-sm group-hover:text-brandRed transition-colors">Impossible Jumps</h4>
+                        <p class="text-[11px] text-gray-400 font-rajdhani hidden sm:block">High tension parkour</p>
+                    </div>
+                    <i class="fa-solid fa-trophy text-brandRed text-lg group-hover:scale-110 transition-transform"></i>
+                </div>
+
+                <div class="glass-panel p-3.5 sm:p-4 rounded-xl border border-white/10 hover:border-brandCyan/60 transition-all flex items-center justify-between group">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <span class="text-[10px] font-mono font-bold tracking-widest text-gray-400 uppercase">FAST CONTENT</span>
+                        </div>
+                        <h4 class="font-orbitron font-bold text-white text-xs sm:text-sm group-hover:text-brandCyan transition-colors">Shorts Arena</h4>
+                        <p class="text-[11px] text-gray-400 font-rajdhani hidden sm:block">Bite-sized secrets &amp; clips</p>
+                    </div>
+                    <i class="fa-solid fa-bolt text-brandCyan text-lg group-hover:scale-110 transition-transform"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT YULKY GAMER -->
+    <section id="about" class="py-24 relative z-10 border-t border-white/5 bg-[#08080C]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                <!-- Visual Left Column -->
+                <div class="w-full lg:w-1/2 relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-white/15 p-1 bg-gradient-to-br from-brandRed/30 via-transparent to-brandCyan/30">
+                        <div class="relative bg-brandCard rounded-xl overflow-hidden aspect-[4/3] flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Minecraft Voxel Landscape" class="w-full h-full object-cover filter brightness-75 contrast-125 hover:scale-105 transition-transform duration-700" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brandDark via-transparent to-transparent"></div>
+                            
+                            <div class="absolute bottom-6 left-6 right-6 p-4 glass-panel rounded-xl border border-white/10 flex items-center justify-between">
+                                <div>
+                                    <span class="text-brandCyan font-orbitron text-xs font-bold tracking-widest block uppercase">YOUTUBE CREATOR</span>
+                                    <span class="text-white font-orbitron font-bold text-lg">YULKY GAMER</span>
+                                </div>
+                                <div class="px-3 py-1 bg-brandRed/20 border border-brandRed text-brandRed font-mono text-xs rounded-md font-bold">
+                                    @BESTERGAMERZ99
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Right Column -->
+                <div class="w-full lg:w-1/2">
+                    <div class="inline-flex items-center gap-2 text-brandRed font-orbitron font-bold tracking-wider text-xs uppercase mb-3">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>CREATOR PROFILE</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight mb-6">
+                        BEYOND <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandRed to-brandCyan">THE GAME</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg sm:text-xl font-rajdhani font-medium leading-relaxed mb-6">
+                        Yulky Gamer focuses on high-octane Minecraft adventures, intense survival series, creative mechanics experiments, and community-driven gaming entertainment.
+                    </p>
+                    <p class="text-gray-400 font-rajdhani text-base leading-relaxed mb-8">
+                        Whether conquering unforgiving multiplayer servers like Battle Pie, discovering secret mob mechanics, or breaking records on impossible parkour gauntlets, every upload brings energy, imagination, and authentic gameplay.
+                    </p>
+
+                    <!-- Refined Realistic Minecraft Feature Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Card 1: Survival Adventures -->
+                        <div class="p-4 rounded-xl glass-panel border border-white/10 hover:border-brandRed/60 transition-all flex flex-col justify-between group relative overflow-hidden">
+                            <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-brandRed/10 rounded-full blur-xl pointer-events-none group-hover:bg-brandRed/20 transition-all"></div>
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <!-- Minecraft Diamond Pickaxe Pixel Icon -->
+                                    <div class="w-10 h-10 rounded-lg bg-black/60 border border-brandCyan/40 flex items-center justify-center p-1.5 shadow-neon-cyan group-hover:scale-105 transition-transform">
+                                        <svg viewBox="0 0 16 16" class="w-full h-full" shape-rendering="crispEdges">
+                                            <rect x="7" y="1" width="2" height="1" fill="#5CF8E5"/>
+                                            <rect x="5" y="2" width="6" height="1" fill="#2DFBE8"/>
+                                            <rect x="3" y="3" width="10" height="1" fill="#0E3E3B"/>
+                                            <rect x="7" y="4" width="2" height="1" fill="#84532C"/>
+                                            <rect x="7" y="5" width="2" height="3" fill="#59361C"/>
+                                            <rect x="7" y="8" width="2" height="3" fill="#84532C"/>
+                                            <rect x="7" y="11" width="2" height="4" fill="#3B2313"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-brandRed/20 text-brandRed border border-brandRed/30">HARDCORE</span>
+                                </div>
+                                <h3 class="font-orbitron font-bold text-white text-sm mb-1 group-hover:text-brandRed transition-colors">Survival Adventures</h3>
+                                <p class="text-xs text-gray-400 font-rajdhani leading-relaxed mb-3">Day 1 survival, fortress building, Nether raids &amp; Ender Dragon progression.</p>
+                            </div>
+                            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-gray-400">
+                                <span>Day 1 &rarr; End Game</span>
+                                <span class="text-emerald-400 font-bold">&hearts; 10/10 Hearts</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Creative Experiments -->
+                        <div class="p-4 rounded-xl glass-panel border border-white/10 hover:border-brandCyan/60 transition-all flex flex-col justify-between group relative overflow-hidden">
+                            <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-brandCyan/10 rounded-full blur-xl pointer-events-none group-hover:bg-brandCyan/20 transition-all"></div>
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <!-- Minecraft Redstone / TNT Voxel Icon -->
+                                    <div class="w-10 h-10 rounded-lg bg-black/60 border border-brandRed/40 flex items-center justify-center p-1.5 shadow-neon-red group-hover:scale-105 transition-transform">
+                                        <svg viewBox="0 0 16 16" class="w-full h-full" shape-rendering="crispEdges">
+                                            <rect x="1" y="1" width="14" height="14" fill="#B31B1B"/>
+                                            <rect x="1" y="6" width="14" height="4" fill="#FFFFFF"/>
+                                            <rect x="3" y="7" width="10" height="2" fill="#050505"/>
+                                            <rect x="7" y="3" width="2" height="10" fill="#E63946"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-brandCyan/20 text-brandCyan border border-brandCyan/30">REDSTONE</span>
+                                </div>
+                                <h3 class="font-orbitron font-bold text-white text-sm mb-1 group-hover:text-brandCyan transition-colors">Creative Experiments</h3>
+                                <p class="text-xs text-gray-400 font-rajdhani leading-relaxed mb-3">Testing mob secrets, unbreakable water walls, and 100 TNT blast chambers.</p>
+                            </div>
+                            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-gray-400">
+                                <span>Unbreakable Walls</span>
+                                <span class="text-brandCyan font-bold">100+ Tests</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Epic Challenges -->
+                        <div class="p-4 rounded-xl glass-panel border border-white/10 hover:border-purple-500/60 transition-all flex flex-col justify-between group relative overflow-hidden">
+                            <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-500/10 rounded-full blur-xl pointer-events-none group-hover:bg-purple-500/20 transition-all"></div>
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <!-- Minecraft Enchanted Golden Apple Icon -->
+                                    <div class="w-10 h-10 rounded-lg bg-black/60 border border-yellow-500/40 flex items-center justify-center p-1.5 shadow-[0_0_15px_rgba(234,179,8,0.35)] group-hover:scale-105 transition-transform">
+                                        <svg viewBox="0 0 16 16" class="w-full h-full" shape-rendering="crispEdges">
+                                            <rect x="7" y="1" width="2" height="2" fill="#583101"/>
+                                            <rect x="4" y="3" width="8" height="2" fill="#FFD166"/>
+                                            <rect x="3" y="5" width="10" height="6" fill="#F4A261"/>
+                                            <rect x="4" y="6" width="3" height="3" fill="#FFF3B0"/>
+                                            <rect x="4" y="11" width="8" height="2" fill="#E76F51"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">CLUTCHES</span>
+                                </div>
+                                <h3 class="font-orbitron font-bold text-white text-sm mb-1 group-hover:text-purple-300 transition-colors">Epic Challenges</h3>
+                                <p class="text-xs text-gray-400 font-rajdhani leading-relaxed mb-3">60-second jailbreaks, neo-jumps, void parkour runs, and Battle Pie PVP.</p>
+                            </div>
+                            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-gray-400">
+                                <span>Impossible Parkour</span>
+                                <span class="text-purple-400 font-bold">Void Clutch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FEATURED LONG-FORM VIDEO -->
+    <section id="featured" class="py-24 relative z-10 bg-brandDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brandCyan font-orbitron text-xs font-bold tracking-widest uppercase block mb-2">CINEMATIC SPOTLIGHT</span>
+                    <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight">FEATURED GAMEPLAY</h2>
+                </div>
+                <a href="https://www.youtube.com/@BESTERGAMERZ99" target="_blank" rel="noopener noreferrer" class="text-sm font-poppins text-gray-400 hover:text-brandCyan flex items-center gap-2 transition-colors mt-3 md:mt-0">
+                    <span>Watch More on YouTube</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Spotlight Card -->
+            <div class="glass-panel rounded-2xl border border-white/15 overflow-hidden shadow-2xl relative group">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+                    <!-- Thumbnail with Fallback and Play Modal Trigger -->
+                    <div class="lg:col-span-7 relative aspect-video bg-black overflow-hidden flex items-center justify-center cursor-pointer" onclick="openVideoPlayer('ryi4ZWwvjWM')">
+                        <img 
+                            id="spotlight-thumb" 
+                            src="https://img.youtube.com/vi/ryi4ZWwvjWM/maxresdefault.jpg" 
+                            onerror="handleThumbError(this, 'ryi4ZWwvjWM')"
+                            alt="FIRST DAY in Minecraft BATTLE PIE!" 
+                            class="w-full h-full object-cover filter brightness-90 group-hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                        
+                        <div class="absolute w-20 h-20 rounded-full bg-brandRed text-white flex items-center justify-center shadow-neon-red group-hover:scale-110 group-hover:bg-red-500 transition-all duration-300">
+                            <i class="fa-solid fa-play text-2xl ml-1 text-white"></i>
+                        </div>
+
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 rounded bg-black/75 backdrop-blur-md border border-white/20 text-xs font-orbitron font-bold text-brandCyan">SPOTLIGHT EPISODE</span>
+                            <span class="px-2.5 py-1 rounded bg-brandRed text-white text-xs font-mono font-bold">EPISODE #1</span>
+                        </div>
+                    </div>
+
+                    <!-- Description & Links -->
+                    <div class="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between bg-gradient-to-b from-brandCard to-[#0C0C10]">
+                        <div>
+                            <div class="flex items-center gap-2 text-brandRed font-orbitron text-xs font-bold tracking-wider uppercase mb-3">
+                                <i class="fa-solid fa-fire"></i>
+                                <span>Minecraft Battle Pie Server</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-orbitron font-bold text-white mb-4 leading-tight group-hover:text-brandCyan transition-colors">
+                                FIRST DAY in Minecraft BATTLE PIE! Server Itna HARD Hoga Socha Nahi Tha… 💀🔥Episode #1
+                            </h3>
+                            <p class="text-gray-400 font-rajdhani text-base sm:text-lg leading-relaxed mb-6">
+                                Diving head-first into one of the most ruthless competitive Minecraft servers. Can we survive the initial onslaught, find vital diamond reserves, and outplay rival players?
+                            </p>
+                        </div>
+
+                        <div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-4">
+                            <button onclick="openVideoPlayer('ryi4ZWwvjWM')" class="px-6 py-3 rounded-lg bg-brandRed text-white font-poppins font-semibold text-xs tracking-wider uppercase shadow-neon-red hover:bg-red-600 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-play text-xs"></i>
+                                <span>WATCH NOW</span>
+                            </button>
+                            <a href="https://youtu.be/ryi4ZWwvjWM" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg glass-panel text-gray-300 hover:text-brandCyan hover:border-brandCyan/40 transition-all font-poppins font-medium text-xs tracking-wider uppercase flex items-center gap-2">
+                                <i class="fa-brands fa-youtube text-red-500"></i>
+                                <span>OPEN ON YOUTUBE</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LATEST LONG-FORM VIDEOS -->
+    <section id="latest-videos" class="py-24 relative z-10 bg-[#09090D] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brandRed font-orbitron text-xs font-bold tracking-widest uppercase block mb-2">OFFICIAL EPISODES</span>
+                    <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight">LATEST VIDEOS</h2>
+                </div>
+                <a href="https://www.youtube.com/@BESTERGAMERZ99" target="_blank" rel="noopener noreferrer" class="text-sm font-poppins text-gray-400 hover:text-brandCyan flex items-center gap-2 transition-colors mt-3 md:mt-0 group">
+                    <span>Watch More Videos on Channel</span>
+                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- 3 Exact Long-Form Video Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Video 1: Battle Pie -->
+                <div class="glass-panel rounded-xl overflow-hidden border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" onclick="openVideoPlayer('ryi4ZWwvjWM')">
+                            <img 
+                                src="https://img.youtube.com/vi/ryi4ZWwvjWM/maxresdefault.jpg" 
+                                onerror="handleThumbError(this, 'ryi4ZWwvjWM')"
+                                alt="FIRST DAY in Minecraft BATTLE PIE!" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-90"
+                                loading="lazy"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            
+                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-0.5 rounded text-[10px] font-orbitron font-bold uppercase tracking-wider bg-black/80 border border-white/20 text-brandCyan">
+                                    Episode #1
+                                </span>
+                            </div>
+
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                                <div class="w-12 h-12 rounded-full bg-brandRed text-white flex items-center justify-center shadow-neon-red transform scale-75 group-hover:scale-100 transition-transform">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <span class="text-xs font-mono text-brandRed font-semibold block mb-1">Battle Pie Hardcore</span>
+                            <h3 class="font-orbitron font-bold text-white text-base mb-2 group-hover:text-brandCyan transition-colors line-clamp-2">
+                                FIRST DAY in Minecraft BATTLE PIE! Server Itna HARD Hoga Socha Nahi Tha… 💀🔥Episode #1
+                            </h3>
+                            <p class="text-gray-400 font-rajdhani text-sm leading-relaxed line-clamp-2">
+                                Our brutal first day on the competitive Minecraft Battle Pie server! Surviving cut-throat encounters and securing starter gear.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-0 flex items-center justify-between border-t border-white/5 mt-2">
+                        <button onclick="openVideoPlayer('ryi4ZWwvjWM')" class="text-brandRed hover:text-white font-poppins text-xs font-semibold tracking-wider uppercase flex items-center gap-1.5 transition-colors">
+                            <i class="fa-regular fa-circle-play"></i>
+                            <span>Watch Video</span>
+                        </button>
+                        <a href="https://youtu.be/ryi4ZWwvjWM" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brandCyan text-xs transition-colors" title="Open YouTube URL">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Video 2: Survival Series EP1 -->
+                <div class="glass-panel rounded-xl overflow-hidden border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" onclick="openVideoPlayer('tdsB8MJLGEk')">
+                            <img 
+                                src="https://img.youtube.com/vi/tdsB8MJLGEk/maxresdefault.jpg" 
+                                onerror="handleThumbError(this, 'tdsB8MJLGEk')"
+                                alt="Minecraft Survival Series EP1" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-90"
+                                loading="lazy"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            
+                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-0.5 rounded text-[10px] font-orbitron font-bold uppercase tracking-wider bg-black/80 border border-white/20 text-brandRed">
+                                    Survival EP1
+                                </span>
+                            </div>
+
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                                <div class="w-12 h-12 rounded-full bg-brandRed text-white flex items-center justify-center shadow-neon-red transform scale-75 group-hover:scale-100 transition-transform">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <span class="text-xs font-mono text-brandCyan font-semibold block mb-1">Hindi Survival Gameplay</span>
+                            <h3 class="font-orbitron font-bold text-white text-base mb-2 group-hover:text-brandCyan transition-colors line-clamp-2">
+                                Minecraft Survival Series EP1 – First Day Survival | Best Hindi Survival Gameplay |
+                            </h3>
+                            <p class="text-gray-400 font-rajdhani text-sm leading-relaxed line-clamp-2">
+                                Starting from scratch: Gathering wood, surviving nighttime threats, crafting essential gear, and finding our first home site.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-0 flex items-center justify-between border-t border-white/5 mt-2">
+                        <button onclick="openVideoPlayer('tdsB8MJLGEk')" class="text-brandRed hover:text-white font-poppins text-xs font-semibold tracking-wider uppercase flex items-center gap-1.5 transition-colors">
+                            <i class="fa-regular fa-circle-play"></i>
+                            <span>Watch Video</span>
+                        </button>
+                        <a href="https://youtu.be/tdsB8MJLGEk" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brandCyan text-xs transition-colors" title="Open YouTube URL">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Video 3: Impossible Parkour -->
+                <div class="glass-panel rounded-xl overflow-hidden border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" onclick="openVideoPlayer('qJmtVO56jcc')">
+                            <img 
+                                src="https://img.youtube.com/vi/qJmtVO56jcc/maxresdefault.jpg" 
+                                onerror="handleThumbError(this, 'qJmtVO56jcc')"
+                                alt="Can I Survive Minecraft's Most Impossible Parkour?" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-90"
+                                loading="lazy"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                            
+                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-0.5 rounded text-[10px] font-orbitron font-bold uppercase tracking-wider bg-black/80 border border-white/20 text-brandCyan">
+                                    Parkour Run
+                                </span>
+                            </div>
+
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                                <div class="w-12 h-12 rounded-full bg-brandRed text-white flex items-center justify-center shadow-neon-red transform scale-75 group-hover:scale-100 transition-transform">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <span class="text-xs font-mono text-brandRed font-semibold block mb-1">Extreme Challenge</span>
+                            <h3 class="font-orbitron font-bold text-white text-base mb-2 group-hover:text-brandCyan transition-colors line-clamp-2">
+                                Can I Survive Minecraft's Most Impossible Parkour?
+                            </h3>
+                            <p class="text-gray-400 font-rajdhani text-sm leading-relaxed line-clamp-2">
+                                Frame-perfect jumps, slime clutches, and endless void drops in the ultimate test of reflexes and agility.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 pt-0 flex items-center justify-between border-t border-white/5 mt-2">
+                        <button onclick="openVideoPlayer('qJmtVO56jcc')" class="text-brandRed hover:text-white font-poppins text-xs font-semibold tracking-wider uppercase flex items-center gap-1.5 transition-colors">
+                            <i class="fa-regular fa-circle-play"></i>
+                            <span>Watch Video</span>
+                        </button>
+                        <a href="https://youtu.be/qJmtVO56jcc" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brandCyan text-xs transition-colors" title="Open YouTube URL">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SHORTS ARENA (9:16 VERTICAL CAROUSEL) -->
+    <section id="shorts-arena" class="py-24 relative z-10 bg-brandDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                <div>
+                    <span class="text-brandCyan font-orbitron text-xs font-bold tracking-widest uppercase block mb-2">VERTICAL FEED</span>
+                    <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight flex items-center gap-3">
+                        <span>SHORTS ARENA</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-brandRed text-white font-mono uppercase tracking-normal">9:16</span>
+                    </h2>
+                </div>
+                <!-- View All Shorts CTA -->
+                <a href="https://www.youtube.com/@BESTERGAMERZ99/shorts" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg glass-panel border border-brandCyan/40 text-brandCyan hover:bg-brandCyan/10 font-poppins font-semibold text-xs tracking-wider uppercase transition-all flex items-center gap-2 mt-4 md:mt-0">
+                    <i class="fa-brands fa-youtube text-red-500"></i>
+                    <span>VIEW ALL SHORTS</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
+
+            <!-- Responsive Horizontal Scroll / Grid for 4 Shorts -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Short 1 -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div class="relative aspect-[9/16] bg-black overflow-hidden cursor-pointer" onclick="openVideoPlayer('UbfZyHipy0k', true)">
+                        <img 
+                            src="https://img.youtube.com/vi/UbfZyHipy0k/maxresdefault.jpg" 
+                            onerror="handleThumbError(this, 'UbfZyHipy0k')"
+                            alt="TNT + Creeper fail wall secret" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-90"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-orbitron font-bold uppercase tracking-wider bg-brandRed text-white">
+                                SHORT
+                            </span>
+                        </div>
+
+                        <!-- Center Play Overlay -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-brandRed text-white flex items-center justify-center shadow-neon-red transform scale-75 group-hover:scale-100 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <p class="font-orbitron font-bold text-white text-xs sm:text-sm line-clamp-3 leading-snug group-hover:text-brandCyan transition-colors">
+                                TNT + Creeper bhi fail 😳 ye wall kaise? #minecraft #gaming
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-black/40 border-t border-white/5 flex items-center justify-between">
+                        <button onclick="openVideoPlayer('UbfZyHipy0k', true)" class="text-brandRed text-xs font-poppins font-semibold flex items-center gap-1.5 hover:text-white transition-colors">
+                            <i class="fa-regular fa-circle-play"></i> Watch Short
+                        </button>
+                        <a href="https://youtube.com/shorts/UbfZyHipy0k" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brandCyan text-xs">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Short 2 -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div class="relative aspect-[9/16] bg-black overflow-hidden cursor-pointer" onclick="openVideoPlayer('o6W5iSGvDtE', true)">
+                        <img 
+                            src="https://img.youtube.com/vi/o6W5iSGvDtE/maxresdefault.jpg" 
+                            onerror="handleThumbError(this, 'o6W5iSGvDtE')"
+                            alt="Creeper mob sound secret" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-90"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-orbitron font-bold uppercase tracking-wider bg-brandCyan text-black">
+                                SHORT
+                            </span>
+                        </div>
+
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-brandRed text-white flex items-center justify-center shadow-neon-red transform scale-75 group-hover:scale-100 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <p class="font-orbitron font-bold text-white text-xs sm:text-sm line-clamp-3 leading-snug group-hover:text-brandCyan transition-colors">
+                                Creeper Ki Awaaz Kaise Record Hui? 😳 Minecraft Mobs Sound Secret!
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-black/40 border-t border-white/5 flex items-center justify-between">
+                        <button onclick="openVideoPlayer('o6W5iSGvDtE', true)" class="text-brandRed text-xs font-poppins font-semibold flex items-center gap-1.5 hover:text-white transition-colors">
+                            <i class="fa-regular fa-circle-play"></i> Watch Short
+                        </button>
+                        <a href="https://youtube.com/shorts/o6W5iSGvDtE" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brandCyan text-xs">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Short 3 -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div class="relative aspect-[9/16] bg-black overflow-hidden cursor-pointer" onclick="openVideoPlayer('Dvt7wVHrdmc', true)">
+                        <img 
+                            src="https://img.youtube.com/vi/Dvt7wVHrdmc/maxresdefault.jpg" 
+                            onerror="handleThumbError(this, 'Dvt7wVHrdmc')"
+                            alt="Damage proof mob test" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-90"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-orbitron font-bold uppercase tracking-wider bg-brandRed text-white">
+                                SHORT
+                            </span>
+                        </div>
+
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-brandRed text-white flex items-center justify-center shadow-neon-red transform scale-75 group-hover:scale-100 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <p class="font-orbitron font-bold text-white text-xs sm:text-sm line-clamp-3 leading-snug group-hover:text-brandCyan transition-colors">
+                                Ye Minecraft Mob DAMAGE Hi Nahi Leta 😳 | Time Freeze Proof
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-black/40 border-t border-white/5 flex items-center justify-between">
+                        <button onclick="openVideoPlayer('Dvt7wVHrdmc', true)" class="text-brandRed text-xs font-poppins font-semibold flex items-center gap-1.5 hover:text-white transition-colors">
+                            <i class="fa-regular fa-circle-play"></i> Watch Short
+                        </button>
+                        <a href="https://youtube.com/shorts/Dvt7wVHrdmc" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brandCyan text-xs">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Short 4 -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div class="relative aspect-[9/16] bg-black overflow-hidden cursor-pointer" onclick="openVideoPlayer('7uMlkKfCztM', true)">
+                        <img 
+                            src="https://img.youtube.com/vi/7uMlkKfCztM/maxresdefault.jpg" 
+                            onerror="handleThumbError(this, '7uMlkKfCztM')"
+                            alt="Minecraft Prison Escape in 60 Seconds" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 filter brightness-90"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+                        
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-orbitron font-bold uppercase tracking-wider bg-brandCyan text-black">
+                                SHORT
+                            </span>
+                        </div>
+
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+                            <div class="w-12 h-12 rounded-full bg-brandRed text-white flex items-center justify-center shadow-neon-red transform scale-75 group-hover:scale-100 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </div>
+
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <p class="font-orbitron font-bold text-white text-xs sm:text-sm line-clamp-3 leading-snug group-hover:text-brandCyan transition-colors">
+                                Minecraft Prison Escape in 60 Seconds 😳 | Stuck in Jail! #Shorts
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-black/40 border-t border-white/5 flex items-center justify-between">
+                        <button onclick="openVideoPlayer('7uMlkKfCztM', true)" class="text-brandRed text-xs font-poppins font-semibold flex items-center gap-1.5 hover:text-white transition-colors">
+                            <i class="fa-regular fa-circle-play"></i> Watch Short
+                        </button>
+                        <a href="https://youtube.com/shorts/7uMlkKfCztM" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-brandCyan text-xs">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. MINECRAFT RESOURCE HUB -->
+    <section id="resources" class="py-24 relative z-10 bg-[#09090D] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brandRed font-orbitron text-xs font-bold tracking-widest uppercase block mb-2">COMMUNITY ASSETS</span>
+                <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight mb-4">MINECRAFT RESOURCE HUB</h2>
+                <p class="text-gray-400 font-rajdhani text-base sm:text-lg">
+                    Level up your Minecraft experience with verified mods, visual resource packs, custom adventure maps, and add-ons hosted on the official Modrinth ecosystem.
+                </p>
+                <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-poppins text-gray-400">
+                    <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                    <span>Official Modrinth repository &bull; Secure community downloads open in new tab</span>
+                </div>
+            </div>
+
+            <!-- Modrinth Resource Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Mods -->
+                <div class="glass-panel p-6 rounded-2xl border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brandCyan/20 text-brandCyan flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-brandCyan font-bold">MODIFICATIONS</span>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2 group-hover:text-brandCyan transition-colors">Mods</h3>
+                        <p class="text-gray-400 font-rajdhani text-base leading-relaxed mb-6">
+                            Discover Minecraft mods and gameplay enhancements.
+                        </p>
+                    </div>
+
+                    <a href="https://modrinth.com/mods" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-white/5 hover:bg-brandCyan hover:text-black border border-white/10 text-white font-poppins font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2">
+                        <span>EXPLORE NOW</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2: Resource Packs -->
+                <div class="glass-panel p-6 rounded-2xl border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brandRed/20 text-brandRed flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-paintbrush"></i>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-brandRed font-bold">TEXTURES &amp; UI</span>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2 group-hover:text-brandRed transition-colors">Resource Packs</h3>
+                        <p class="text-gray-400 font-rajdhani text-base leading-relaxed mb-6">
+                            Explore textures, visual improvements, and resource packs.
+                        </p>
+                    </div>
+
+                    <a href="https://modrinth.com/resourcepacks" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-white/5 hover:bg-brandRed hover:text-white border border-white/10 text-white font-poppins font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2">
+                        <span>EXPLORE NOW</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: Minecraft Maps -->
+                <div class="glass-panel p-6 rounded-2xl border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brandCyan/20 text-brandCyan flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-brandCyan font-bold">CUSTOM MAPS</span>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2 group-hover:text-brandCyan transition-colors">Minecraft Maps</h3>
+                        <p class="text-gray-400 font-rajdhani text-base leading-relaxed mb-6">
+                            Discover adventure maps, survival worlds, and custom Minecraft maps.
+                        </p>
+                    </div>
+
+                    <a href="https://modrinth.com/discover/maps" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-white/5 hover:bg-brandCyan hover:text-black border border-white/10 text-white font-poppins font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2">
+                        <span>EXPLORE NOW</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Card 4: Minecraft Add-ons & More -->
+                <div class="glass-panel p-6 rounded-2xl border border-white/10 glass-card-hover flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brandRed/20 text-brandRed flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-brandRed font-bold">EXPANSIONS</span>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2 group-hover:text-brandRed transition-colors">Add-ons &amp; More</h3>
+                        <p class="text-gray-400 font-rajdhani text-base leading-relaxed mb-6">
+                            Explore additional Minecraft community content and creator tools.
+                        </p>
+                    </div>
+
+                    <a href="https://modrinth.com" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-white/5 hover:bg-brandRed hover:text-white border border-white/10 text-white font-poppins font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2">
+                        <span>EXPLORE NOW</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. GET MINECRAFT SECTION -->
+    <section id="get-minecraft" class="py-24 relative z-10 bg-brandDark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brandCyan font-orbitron text-xs font-bold tracking-widest uppercase block mb-2">OFFICIAL PLATFORMS</span>
+                <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight mb-4">GET MINECRAFT</h2>
+                <p class="text-gray-400 font-rajdhani text-base sm:text-lg">
+                    Begin your own voxel journey safely through official Minecraft channels. No third-party launchers or unverified installers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- PC / Mac Card -->
+                <div class="glass-panel p-8 rounded-2xl border border-white/10 hover:border-brandRed/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-brandRed/20 text-brandRed flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-desktop"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded bg-black/60 border border-white/10 text-xs font-mono text-gray-400 font-bold uppercase">
+                                Windows &bull; macOS &bull; Linux
+                            </span>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-2xl text-white mb-3">PC / Mac Edition</h3>
+                        <p class="text-gray-300 font-rajdhani text-lg leading-relaxed mb-4">
+                            Access both Java Edition and Bedrock Edition with full cross-platform multiplayer, realms, and rich mod support.
+                        </p>
+                        <p class="text-xs text-gray-400 font-poppins leading-relaxed mb-6 border-l-2 border-brandRed/40 pl-3">
+                            Official Minecraft Launcher via Mojang &amp; Xbox Studios. Availability and licensing depend on the official Microsoft store.
+                        </p>
+                    </div>
+
+                    <a href="https://www.minecraft.net/download" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-lg bg-brandRed text-white font-poppins font-bold text-xs tracking-wider uppercase shadow-neon-red hover:bg-red-600 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>GET MINECRAFT FOR PC</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Card -->
+                <div class="glass-panel p-8 rounded-2xl border border-white/10 hover:border-brandCyan/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-brandCyan/20 text-brandCyan flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded bg-black/60 border border-white/10 text-xs font-mono text-gray-400 font-bold uppercase">
+                                Android &bull; iOS &bull; iPadOS
+                            </span>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-2xl text-white mb-3">Mobile Edition</h3>
+                        <p class="text-gray-300 font-rajdhani text-lg leading-relaxed mb-4">
+                            Build and survive anywhere with touch controls and gamepad support. Join world servers wherever you go.
+                        </p>
+                        <p class="text-xs text-gray-400 font-poppins leading-relaxed mb-6 border-l-2 border-brandCyan/40 pl-3">
+                            Directs to the official Minecraft portal with safe redirects to Google Play and Apple App Store. Avoid unverified third-party APKs.
+                        </p>
+                    </div>
+
+                    <a href="https://www.minecraft.net/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-lg glass-panel border border-brandCyan/50 text-brandCyan hover:bg-brandCyan hover:text-black font-poppins font-bold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span>EXPLORE MINECRAFT MOBILE</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8.5. GEMINI AI LAB: QUEST FORGE & WALLPAPER STUDIO -->
+    <section id="ai-forge" class="py-24 relative z-10 bg-[#07070B] border-t border-brandCyan/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandCyan/10 border border-brandCyan/40 text-brandCyan font-orbitron text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>POWERED BY GEMINI AI</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight mb-4">
+                    YULKY <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandCyan via-white to-brandRed">AI LAB</span>
+                </h2>
+                <p class="text-gray-400 font-rajdhani text-base sm:text-lg">
+                    Generate procedurally forged Minecraft challenges, explore survival game tactics, or create concept art powered by cutting-edge Gemini intelligence.
+                </p>
+            </div>
+
+            <!-- AI Tabs: Quest Forge & Concept Art Studio -->
+            <div class="flex justify-center mb-10">
+                <div class="glass-panel p-1.5 rounded-xl border border-white/10 inline-flex gap-2">
+                    <button id="ai-tab-quest-btn" onclick="switchAiTab('quest')" class="px-5 py-2.5 rounded-lg font-poppins font-bold text-xs uppercase tracking-wider transition-all bg-brandRed text-white shadow-neon-red flex items-center gap-2">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>AI Quest Forge</span>
+                    </button>
+                    <button id="ai-tab-art-btn" onclick="switchAiTab('art')" class="px-5 py-2.5 rounded-lg font-poppins font-bold text-xs uppercase tracking-wider transition-all text-gray-400 hover:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-image"></i>
+                        <span>AI Wallpaper Studio</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: AI QUEST FORGE (Structured JSON via Gemini 3 Flash) -->
+            <div id="ai-quest-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 glass-panel p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl">
+                    <div class="flex items-center gap-2 text-brandRed font-orbitron text-xs font-bold tracking-wider uppercase mb-2">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>CHALLENGE GENERATOR</span>
+                    </div>
+                    <h3 class="font-orbitron font-bold text-xl sm:text-2xl text-white mb-3">Forge an Impossible Run</h3>
+                    <p class="text-gray-400 font-rajdhani text-sm mb-6">
+                        Select a battle scenario, and the Gemini AI model will synthesize a custom Minecraft challenge complete with harsh rules and victory conditions.
+                    </p>
+
+                    <div class="space-y-4 font-rajdhani">
+                        <div>
+                            <label class="block text-xs font-orbitron font-bold text-gray-300 uppercase mb-2">Game Category</label>
+                            <select id="quest-category" class="w-full px-4 py-2.5 rounded-lg bg-black/60 border border-white/10 text-white font-rajdhani text-base focus:outline-none focus:border-brandCyan">
+                                <option value="Competitive Hardcore Server (Battle Pie Style)">Battle Pie PVP / Server Raid</option>
+                                <option value="First 100 Days Hardcore Survival">Hardcore Survival Odyssey</option>
+                                <option value="Impossible Void & Neo Parkour Gauntlet">Impossible Parkour Challenge</option>
+                                <option value="60-Second Obsidian Prison Escape">Time-Critical Prison Escape</option>
+                                <option value="Insane Mob Defense & Explosive Traps">Anti-Creeper Secret Defenses</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-orbitron font-bold text-gray-300 uppercase mb-2">Twist or Theme (Optional)</label>
+                            <input type="text" id="quest-theme" placeholder="e.g., Blindness potion active, Nether only, No wooden tools" class="w-full px-4 py-2.5 rounded-lg bg-black/60 border border-white/10 text-white font-rajdhani focus:outline-none focus:border-brandRed text-base">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-orbitron font-bold text-gray-300 uppercase mb-2">Target Difficulty</label>
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs font-orbitron font-bold">
+                                <button type="button" onclick="setQuestDifficulty('Challenging')" class="diff-btn py-2 rounded-lg bg-white/5 border border-white/10 hover:border-brandCyan/40 text-gray-300 active-diff" data-diff="Challenging">MODERATE</button>
+                                <button type="button" onclick="setQuestDifficulty('Hardcore 💀')" class="diff-btn py-2 rounded-lg bg-white/5 border border-white/10 hover:border-brandRed/40 text-gray-300" data-diff="Hardcore 💀">HARDCORE</button>
+                                <button type="button" onclick="setQuestDifficulty('Impossible Nightmare 🔥')" class="diff-btn py-2 rounded-lg bg-white/5 border border-white/10 hover:border-brandRed/40 text-gray-300" data-diff="Impossible Nightmare 🔥">NIGHTMARE</button>
+                            </div>
+                        </div>
+
+                        <button id="btn-forge-quest" onclick="generateAiQuest()" class="w-full py-3.5 mt-2 rounded-lg bg-gradient-to-r from-brandRed to-red-700 hover:from-red-600 hover:to-brandRed text-white font-poppins font-bold text-xs uppercase tracking-wider shadow-neon-red transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>FORGE QUEST WITH GEMINI AI</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quest Result Display -->
+                <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-2xl border border-white/10 min-h-[460px] flex flex-col justify-between relative overflow-hidden">
+                    <div id="quest-output-placeholder" class="my-auto text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4 text-gray-500 text-2xl">
+                            <i class="fa-solid fa-scroll"></i>
+                        </div>
+                        <h4 class="font-orbitron font-bold text-lg text-white mb-2">The Quest Codex Is Ready</h4>
+                        <p class="text-gray-400 font-rajdhani text-base max-w-sm mx-auto">
+                            Click <span class="text-brandCyan font-semibold">"Forge Quest"</span> to prompt Gemini 3 Flash to generate a verified, high-difficulty Minecraft challenge.
+                        </p>
+                    </div>
+
+                    <div id="quest-output-loading" class="hidden my-auto text-center py-12">
+                        <div class="w-16 h-16 rounded-full border-4 border-brandCyan/20 border-t-brandCyan animate-spin mx-auto mb-4"></div>
+                        <h4 class="font-orbitron font-bold text-lg text-white mb-2">Consulting Gemini Neural Network...</h4>
+                        <p class="text-gray-400 font-rajdhani text-sm">Synthesizing survival parameters, handicap modifiers, and gamer lore.</p>
+                    </div>
+
+                    <div id="quest-output-content" class="hidden flex-col h-full justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-3">
+                                <span id="res-quest-diff" class="px-3 py-1 rounded bg-brandRed/20 border border-brandRed text-brandRed font-orbitron font-bold text-xs uppercase tracking-wider">HARDCORE</span>
+                                <span class="text-[11px] font-mono text-gray-500">Gemini 3 Flash &bull; Structured Quest</span>
+                            </div>
+                            <h3 id="res-quest-title" class="font-orbitron font-bold text-2xl sm:text-3xl text-white mb-3 text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-brandCyan"></h3>
+                            <p id="res-quest-hook" class="text-gray-300 font-rajdhani text-lg leading-relaxed mb-5 border-l-2 border-brandCyan pl-3"></p>
+
+                            <div class="mb-5">
+                                <span class="text-xs font-orbitron font-bold text-gray-400 uppercase tracking-wider block mb-2">Imposed Challenge Rules:</span>
+                                <ul id="res-quest-rules" class="space-y-2 text-sm font-rajdhani text-gray-300"></ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-black/60 border border-white/10 mb-4">
+                                <span class="text-[10px] font-orbitron font-bold text-brandCyan uppercase tracking-widest block mb-1">VICTORY CRITERIA</span>
+                                <p id="res-quest-win" class="text-white font-rajdhani font-semibold text-base"></p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-brandRed/10 border border-brandRed/30 flex items-start gap-3">
+                                <i class="fa-solid fa-gamepad text-brandRed text-base mt-0.5"></i>
+                                <div>
+                                    <span class="text-[10px] font-orbitron font-bold text-brandRed uppercase tracking-wider block">YULKY GAMER VERDICT</span>
+                                    <p id="res-quest-quote" class="text-gray-200 font-rajdhani text-sm italic"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                            <button onclick="copyGeneratedQuest()" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-gray-300 hover:text-white font-poppins text-xs font-semibold flex items-center gap-2">
+                                <i class="fa-regular fa-copy text-brandCyan"></i>
+                                <span>Copy Challenge</span>
+                            </button>
+                            <button onclick="transferToSuggestionBox()" class="px-4 py-2 rounded-lg bg-brandCyan/20 hover:bg-brandCyan hover:text-black border border-brandCyan/40 text-brandCyan font-poppins text-xs font-bold flex items-center gap-2 transition-all">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                                <span>Submit to Creator Suggestion Box</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: AI MINECRAFT WALLPAPER & THUMBNAIL STUDIO (gemini-3.1-flash-lite-image) -->
+            <div id="ai-art-panel" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 glass-panel p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl">
+                    <div class="flex items-center gap-2 text-brandCyan font-orbitron text-xs font-bold tracking-wider uppercase mb-2">
+                        <i class="fa-solid fa-palette"></i>
+                        <span>CREATIVE IMAGERY</span>
+                    </div>
+                    <h3 class="font-orbitron font-bold text-xl sm:text-2xl text-white mb-3">AI Wallpaper Forge</h3>
+                    <p class="text-gray-400 font-rajdhani text-sm mb-6">
+                        Describe a Minecraft landscape, skin render, or thumbnail concept. Gemini Flash Image will generate high-energy illustrative artwork.
+                    </p>
+
+                    <div class="space-y-4 font-rajdhani">
+                        <div>
+                            <label class="block text-xs font-orbitron font-bold text-gray-300 uppercase mb-2">Prompt Concept</label>
+                            <textarea id="ai-art-prompt" rows="3" placeholder="e.g., A cinematic voxel Minecraft fortress towering above an active lava lake with neon cyan redstone glyphs and a glowing diamond sword hero..." class="w-full px-4 py-2.5 rounded-lg bg-black/60 border border-white/10 text-white font-rajdhani text-base focus:outline-none focus:border-brandCyan"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-orbitron font-bold text-gray-300 uppercase mb-2">Quick Inspiration Presets</label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="setArtPreset('Battle Pie Nether Arena with obsidian pillars, lava waterfalls and glowing cyber armor')" class="px-2.5 py-1 rounded bg-white/5 border border-white/10 hover:border-brandCyan/40 text-xs text-gray-400 hover:text-white">Nether Arena</button>
+                                <button type="button" onclick="setArtPreset('Cyberpunk Minecraft floating sky island with neon redstone towers and diamond sword shrine')" class="px-2.5 py-1 rounded bg-white/5 border border-white/10 hover:border-brandCyan/40 text-xs text-gray-400 hover:text-white">Cyber Island</button>
+                                <button type="button" onclick="setArtPreset('Hardcore survivor hero clutching on void parkour blocks with glowing cyan particles and dramatic sunset')" class="px-2.5 py-1 rounded bg-white/5 border border-white/10 hover:border-brandCyan/40 text-xs text-gray-400 hover:text-white">Void Parkour</button>
+                            </div>
+                        </div>
+
+                        <button id="btn-generate-art" onclick="generateAiWallpaper()" class="w-full py-3.5 mt-2 rounded-lg bg-gradient-to-r from-brandCyan to-cyan-600 hover:from-cyan-400 hover:to-brandCyan text-black font-poppins font-bold text-xs uppercase tracking-wider shadow-neon-cyan transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>GENERATE ARTWORK (GEMINI)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Art Result Display -->
+                <div class="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-2xl border border-white/10 min-h-[460px] flex flex-col justify-between items-center text-center relative overflow-hidden">
+                    <div id="art-output-placeholder" class="my-auto py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-4 text-gray-500 text-2xl">
+                            <i class="fa-solid fa-image"></i>
+                        </div>
+                        <h4 class="font-orbitron font-bold text-lg text-white mb-2">Ready for Rendering</h4>
+                        <p class="text-gray-400 font-rajdhani text-base max-w-sm mx-auto">
+                            Choose a preset or type a prompt, then generate unique Minecraft concept artwork powered by Gemini.
+                        </p>
+                    </div>
+
+                    <div id="art-output-loading" class="hidden my-auto py-12">
+                        <div class="w-16 h-16 rounded-full border-4 border-brandCyan/20 border-t-brandCyan animate-spin mx-auto mb-4"></div>
+                        <h4 class="font-orbitron font-bold text-lg text-white mb-2">Rendering Digital Concept...</h4>
+                        <p class="text-gray-400 font-rajdhani text-sm">Generating voxel geometry and atmospheric lighting.</p>
+                    </div>
+
+                    <div id="art-output-content" class="hidden w-full flex-col items-center">
+                        <div class="relative w-full rounded-xl overflow-hidden border border-white/15 bg-black aspect-video mb-4 group">
+                            <img id="res-art-img" src="" alt="Gemini Generated Minecraft Artwork" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                                <p id="res-art-caption" class="text-xs font-rajdhani text-gray-300 truncate text-left"></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <a id="res-art-download" href="#" download="yulky-gamer-ai-artwork.png" class="px-5 py-2.5 rounded-lg bg-brandCyan text-black font-poppins font-bold text-xs uppercase tracking-wider hover:bg-cyan-300 transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-download"></i> Download High-Res
+                            </a>
+                            <button onclick="copyArtPrompt()" class="px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:text-white font-poppins text-xs font-semibold">
+                                Copy Prompt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. COMMUNITY & YOUTUBE SUBSCRIPTION -->
+    <section id="community" class="py-24 relative z-10 bg-[#08080C] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-brandRed font-orbitron text-xs font-bold tracking-widest uppercase block mb-2">JOIN THE EXPEDITION</span>
+                <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight mb-4">JOIN THE ADVENTURE</h2>
+                <p class="text-gray-400 font-rajdhani text-base sm:text-lg">
+                    Subscribe on YouTube to catch every brand new survival episode, suggest upcoming challenge runs, and connect across gaming hubs.
+                </p>
+            </div>
+
+            <!-- 3 Community Hub Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                <!-- YouTube Channel Card -->
+                <div class="glass-panel p-8 rounded-2xl border border-white/10 hover:border-brandRed/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-red-600/20 text-brandRed flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2">YouTube Channel</h3>
+                        <p class="text-gray-400 font-rajdhani text-base mb-6">
+                            Join our YouTube audience for weekly episodes, hardcore survival runs, and quick vertical shorts.
+                        </p>
+                    </div>
+                    <div class="space-y-2.5">
+                        <a href="https://www.youtube.com/@BESTERGAMERZ99?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg bg-brandRed text-white text-center font-poppins font-bold text-xs tracking-wider uppercase shadow-neon-red hover:bg-red-600 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>SUBSCRIBE ON YOUTUBE</span>
+                        </a>
+                        <a href="https://www.youtube.com/@BESTERGAMERZ99" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 text-center font-poppins font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2">
+                            <span>VISIT CHANNEL</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Discord Community -->
+                <div class="glass-panel p-8 rounded-2xl border border-white/10 hover:border-brandCyan/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-brandCyan flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-discord"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2">Discord Server</h3>
+                        <p class="text-gray-400 font-rajdhani text-base mb-6">
+                            Discuss redstone concepts, find teammates for multiplayer servers, and get direct announcements.
+                        </p>
+                    </div>
+                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg glass-panel border border-brandCyan/40 text-brandCyan text-center font-poppins font-semibold text-xs tracking-wider uppercase hover:bg-brandCyan/10 transition-all flex items-center justify-center gap-2">
+                        <span>JOIN DISCORD</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+
+                <!-- Instagram Hub -->
+                <div class="glass-panel p-8 rounded-2xl border border-white/10 hover:border-brandRed/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-600/20 text-pink-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2">Instagram Feed</h3>
+                        <p class="text-gray-400 font-rajdhani text-base mb-6">
+                            Behind the scenes setup, video teaser stories, thumbnail art, and short updates from Yulky.
+                        </p>
+                    </div>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-lg glass-panel border border-white/20 text-gray-200 text-center font-poppins font-semibold text-xs tracking-wider uppercase hover:text-white hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+                        <span>FOLLOW INSTAGRAM</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Challenge Suggestion Box -->
+            <div class="max-w-3xl mx-auto glass-panel p-6 sm:p-8 rounded-2xl border border-white/10">
+                <div class="flex items-center gap-3 mb-3">
+                    <i class="fa-solid fa-lightbulb text-brandCyan text-xl"></i>
+                    <h3 class="font-orbitron font-bold text-lg text-white">SUGGEST A MINECRAFT CHALLENGE</h3>
+                </div>
+                <p class="text-gray-400 font-rajdhani text-sm mb-4">
+                    Got an idea for the next survival episode or a tricky parkour challenge? Submit it below to Yulky Gamer!
+                </p>
+                <form id="suggestion-form" onsubmit="handleSuggestion(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="suggest-name" required placeholder="Your Gamertag / Name" class="w-full px-4 py-2.5 rounded-lg bg-black/60 border border-white/10 text-white font-rajdhani focus:outline-none focus:border-brandRed transition-colors">
+                        <input type="text" id="suggest-theme" required placeholder="Challenge Category (e.g., Hardcore / Trap)" class="w-full px-4 py-2.5 rounded-lg bg-black/60 border border-white/10 text-white font-rajdhani focus:outline-none focus:border-brandCyan transition-colors">
+                    </div>
+                    <textarea id="suggest-message" required rows="3" placeholder="Explain the rules, limits, and winning conditions..." class="w-full px-4 py-2.5 rounded-lg bg-black/60 border border-white/10 text-white font-rajdhani focus:outline-none focus:border-brandRed transition-colors"></textarea>
+                    <button type="submit" class="px-6 py-3 rounded-lg bg-brandRed text-white font-poppins font-semibold text-xs tracking-wider uppercase shadow-neon-red hover:bg-red-600 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>SUBMIT CHALLENGE IDEA</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. BRAND LOGO SHOWCASE -->
+    <section id="logo-showcase" class="py-24 relative z-10 bg-brandDark overflow-hidden border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 text-center">
+            <span class="text-brandRed font-orbitron text-xs font-bold tracking-widest uppercase block mb-2">VISUAL IDENTITY</span>
+            <h2 class="text-3xl sm:text-5xl font-orbitron font-extrabold text-white uppercase tracking-tight mb-12">THE BRAND EMBLEM</h2>
+
+            <div class="relative max-w-2xl mx-auto py-16 px-8 rounded-3xl glass-panel border border-brandRed/30 shadow-[0_0_60px_rgba(255,0,51,0.15)] flex flex-col items-center justify-center">
+                <div class="absolute w-64 h-64 rounded-full bg-gradient-to-r from-brandRed/20 to-brandCyan/20 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col items-center mb-6">
+                    <div class="w-20 h-20 mb-4 rounded-2xl bg-gradient-to-br from-brandRed to-red-800 border-2 border-brandCyan flex items-center justify-center shadow-neon-red transform hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-gamepad text-3xl text-white"></i>
+                    </div>
+                    <span class="text-4xl sm:text-6xl font-orbitron font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-gray-400">
+                        YULKY
+                    </span>
+                    <span class="text-2xl sm:text-4xl font-orbitron font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-brandRed to-brandCyan">
+                        GAMER
+                    </span>
+                    <div class="flex items-center gap-3 mt-3">
+                        <span class="h-0.5 w-10 bg-brandRed"></span>
+                        <span class="text-xs font-orbitron text-gray-400 tracking-widest uppercase">@BESTERGAMERZ99</span>
+                        <span class="h-0.5 w-10 bg-brandCyan"></span>
+                    </div>
+                </div>
+
+                <p class="text-gray-400 font-rajdhani text-base max-w-md mb-6">
+                    Forged in obsidian, powered by redstone, and inspired by boundless voxel universes.
+                </p>
+
+                <button onclick="copyChannelTag()" class="px-5 py-2.5 rounded-lg bg-white/5 border border-white/10 hover:border-brandCyan/40 text-gray-300 hover:text-white font-poppins text-xs uppercase tracking-wider transition-all flex items-center gap-2">
+                    <i class="fa-regular fa-copy text-brandCyan"></i>
+                    <span>Copy Channel Handle (@BESTERGAMERZ99)</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FOOTER -->
+    <footer class="bg-brandDark border-t border-white/10 py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+                <!-- Col 1: Bio -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="bg-brandRed text-white px-2.5 py-1 font-orbitron font-extrabold text-xs rounded pixel-badge">
+                            YULKY GAMER
+                        </div>
+                        <span class="text-gray-400 font-orbitron text-xs">@BESTERGAMERZ99</span>
+                    </div>
+                    <p class="text-gray-400 font-rajdhani text-sm sm:text-base leading-relaxed mb-4 max-w-sm">
+                        High-energy Minecraft survival episodes, experiments, and parkour challenges. Built for gamers who crave epic adventures.
+                    </p>
+                    <div class="text-xs text-gray-500 font-poppins">
+                        Business Inquiries: <a href="mailto:smartgamerz997@gmail.com" class="text-brandCyan hover:underline">smartgamerz997@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation Links -->
+                <div class="md:col-span-3">
+                    <h4 class="font-orbitron font-bold text-white text-xs tracking-wider uppercase mb-4">QUICK NAVIGATION</h4>
+                    <ul class="space-y-2 text-sm font-poppins text-gray-400">
+                        <li><a href="#hero" class="hover:text-brandCyan transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-brandCyan transition-colors">About Yulky</a></li>
+                        <li><a href="#latest-videos" class="hover:text-brandCyan transition-colors">Latest Videos</a></li>
+                        <li><a href="#shorts-arena" class="hover:text-brandCyan transition-colors">Shorts Arena</a></li>
+                        <li><a href="#resources" class="hover:text-brandCyan transition-colors">Minecraft Resources</a></li>
+                        <li><a href="#get-minecraft" class="hover:text-brandCyan transition-colors">Get Minecraft</a></li>
+                        <li><a href="#community" class="hover:text-brandCyan transition-colors">Community</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Channel Integration -->
+                <div class="md:col-span-4">
+                    <h4 class="font-orbitron font-bold text-white text-xs tracking-wider uppercase mb-4">YOUTUBE DESTINATION</h4>
+                    <div class="flex gap-3 mb-4">
+                        <a href="https://www.youtube.com/@BESTERGAMERZ99" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-brandRed hover:border-brandRed/40 transition-all">
+                            <i class="fa-brands fa-youtube text-lg"></i>
+                        </a>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-brandCyan hover:border-brandCyan/40 transition-all">
+                            <i class="fa-brands fa-discord text-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-pink-400 hover:border-pink-500/40 transition-all">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                    </div>
+                    <p class="text-xs text-gray-500 font-poppins mb-2">
+                        Minecraft is a registered trademark of Mojang Synergies AB. This is an independent creator fan website.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Back to Top -->
+            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-gray-500 font-poppins">
+                    &copy; <span id="current-year">2026</span> Yulky Gamer. Built for the community.
+                </p>
+                <a href="#hero" class="text-xs font-poppins text-gray-400 hover:text-brandCyan flex items-center gap-2 group transition-colors">
+                    <span>Back to Top</span>
+                    <i class="fa-solid fa-arrow-up text-[10px] group-hover:-translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE EMBEDDED VIDEO MODAL -->
+    <div id="video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="relative w-full max-w-4xl bg-brandCard border border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-black/40">
+                <div class="flex items-center gap-2 overflow-hidden">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brandRed animate-pulse"></span>
+                    <h3 id="modal-video-title" class="font-orbitron font-bold text-white text-sm sm:text-base truncate">Watch on Yulky Gamer</h3>
+                </div>
+                <button onclick="closeVideoModal()" aria-label="Close modal" class="w-8 h-8 rounded-lg bg-white/10 text-gray-300 hover:text-white flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Player Iframe / Player Container -->
+            <div id="modal-player-container" class="aspect-video w-full bg-black relative flex items-center justify-center overflow-hidden">
+                <!-- Injected via openVideoPlayer() -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-brandDark border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <span id="modal-video-tag" class="text-xs font-mono text-brandCyan">Yulky Gamer Feed</span>
+                <div class="flex items-center gap-3">
+                    <a id="modal-external-link" href="https://www.youtube.com/@BESTERGAMERZ99" target="_blank" rel="noopener noreferrer" class="text-xs font-poppins text-brandRed hover:underline flex items-center gap-1.5 font-semibold">
+                        <span>Open on YouTube App / Tab</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- FLOATING GEMINI AI CO-PILOT HUD -->
+    <div id="ai-copilot-bubble" class="fixed bottom-6 left-6 z-40">
+        <button onclick="toggleAiCopilot()" aria-label="Open Yulky AI Co-Pilot" class="relative group p-3.5 sm:px-4 sm:py-3 rounded-full bg-gradient-to-r from-brandRed via-red-700 to-brandCyan text-white shadow-[0_0_25px_rgba(0,229,255,0.4)] hover:shadow-[0_0_35px_rgba(255,0,51,0.6)] flex items-center gap-2.5 transition-all transform hover:scale-105">
+            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+            <i class="fa-solid fa-robot text-lg"></i>
+            <span class="hidden sm:inline font-orbitron font-bold text-xs tracking-wider uppercase">YULKY AI CO-PILOT</span>
+        </button>
+    </div>
+
+    <!-- AI CO-PILOT MODAL / SLIDE-IN CHAT TERMINAL -->
+    <div id="ai-copilot-drawer" class="fixed inset-y-0 right-0 w-full sm:w-[440px] z-50 bg-[#08080D]/95 backdrop-blur-xl border-l border-white/15 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
+        <!-- Terminal Header -->
+        <div class="p-4 border-b border-white/10 flex items-center justify-between bg-black/60">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-brandCyan/20 text-brandCyan flex items-center justify-center text-sm border border-brandCyan/40">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <h4 class="font-orbitron font-bold text-white text-xs sm:text-sm flex items-center gap-2">
+                        <span>YULKY AI CO-PILOT</span>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">ONLINE</span>
+                    </h4>
+                    <p class="text-[10px] text-gray-400 font-poppins">Powered by Gemini 3 Flash</p>
+                </div>
+            </div>
+            <button onclick="toggleAiCopilot()" aria-label="Close Assistant" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Quick Strategy Chips -->
+        <div class="p-3 bg-black/40 border-b border-white/5 flex gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="askCopilotPredefined('How do you build the unbreakable water stair wall against 100 TNT and Creepers?')" class="flex-shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-brandCyan/20 hover:text-brandCyan border border-white/10 text-[11px] font-rajdhani text-gray-300 transition-colors">
+                🛡️ Secret Wall Defense
+            </button>
+            <button onclick="askCopilotPredefined('What are the best survival rules for Day 1 on a brutal server like Battle Pie?')" class="flex-shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-brandRed/20 hover:text-brandRed border border-white/10 text-[11px] font-rajdhani text-gray-300 transition-colors">
+                ⚔️ Battle Pie Day 1
+            </button>
+            <button onclick="askCopilotPredefined('Which mob in Minecraft ignores bow damage even during time-freeze?')" class="flex-shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-brandCyan/20 hover:text-brandCyan border border-white/10 text-[11px] font-rajdhani text-gray-300 transition-colors">
+                👾 Mob Secrets
+            </button>
+            <button onclick="askCopilotPredefined('Give me tips for landing impossible 4-block and ladder parkour clutches.')" class="flex-shrink-0 px-2.5 py-1 rounded-full bg-white/5 hover:bg-brandRed/20 hover:text-brandRed border border-white/10 text-[11px] font-rajdhani text-gray-300 transition-colors">
+                🏃 Parkour Clutches
+            </button>
+        </div>
+
+        <!-- Chat Messages History -->
+        <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 font-rajdhani">
+            <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 rounded bg-brandRed/20 text-brandRed flex items-center justify-center text-xs flex-shrink-0 mt-0.5 border border-brandRed/30">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div class="p-3 rounded-2xl rounded-tl-sm bg-white/5 border border-white/10 text-gray-200 text-sm leading-relaxed max-w-[85%]">
+                    <p class="font-semibold text-white mb-1">Hey gamer! I'm Yulky AI Co-Pilot.</p>
+                    <p class="text-xs text-gray-400">Ask me anything about Minecraft survival tactics, Battle Pie server strategies, redstone builds, parkour techniques, or episode secrets!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input Form -->
+        <div class="p-3 bg-black/70 border-t border-white/10">
+            <form id="ai-chat-form" onsubmit="handleCopilotSubmit(event)" class="flex items-center gap-2">
+                <input type="text" id="ai-chat-input" placeholder="Ask Yulky AI for survival tactics..." required class="flex-1 px-3.5 py-2.5 rounded-xl bg-brandSurface border border-white/10 text-white font-rajdhani text-sm focus:outline-none focus:border-brandCyan">
+                <button type="submit" id="ai-chat-send-btn" class="w-10 h-10 rounded-xl bg-brandRed hover:bg-red-600 text-white flex items-center justify-center shadow-neon-red flex-shrink-0 transition-all">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+            <p class="text-[10px] text-gray-500 font-poppins text-center mt-2">
+                Answers generated live via Gemini 3 Flash. Always verify redstone designs in your test world.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * GEMINI API INTEGRATION LOGIC
+         * - gemini-3-flash-preview: Structured JSON (Quest Forge) & Tactical Chat (Co-Pilot)
+         * - gemini-3.1-flash-lite-image: Illustrative Wallpaper Generation
+         * - Exponential backoff retry logic built-in
+         * =========================================================================
+         */
+        let currentSelectedDifficulty = 'Challenging';
+        let latestGeneratedQuest = null;
+
+        function setQuestDifficulty(diff) {
+            currentSelectedDifficulty = diff;
+            document.querySelectorAll('.diff-btn').forEach(btn => {
+                if (btn.getAttribute('data-diff') === diff) {
+                    btn.classList.add('bg-brandRed', 'text-white', 'border-brandRed');
+                    btn.classList.remove('bg-white/5', 'text-gray-300');
+                } else {
+                    btn.classList.remove('bg-brandRed', 'text-white', 'border-brandRed');
+                    btn.classList.add('bg-white/5', 'text-gray-300');
+                }
+            });
+        }
+
+        function switchAiTab(tab) {
+            const questBtn = document.getElementById('ai-tab-quest-btn');
+            const artBtn = document.getElementById('ai-tab-art-btn');
+            const questPanel = document.getElementById('ai-quest-panel');
+            const artPanel = document.getElementById('ai-art-panel');
+
+            if (tab === 'quest') {
+                questBtn.className = "px-5 py-2.5 rounded-lg font-poppins font-bold text-xs uppercase tracking-wider transition-all bg-brandRed text-white shadow-neon-red flex items-center gap-2";
+                artBtn.className = "px-5 py-2.5 rounded-lg font-poppins font-bold text-xs uppercase tracking-wider transition-all text-gray-400 hover:text-white flex items-center gap-2";
+                questPanel.classList.remove('hidden');
+                questPanel.classList.add('grid');
+                artPanel.classList.add('hidden');
+                artPanel.classList.remove('grid');
+            } else {
+                artBtn.className = "px-5 py-2.5 rounded-lg font-poppins font-bold text-xs uppercase tracking-wider transition-all bg-brandCyan text-black shadow-neon-cyan flex items-center gap-2";
+                questBtn.className = "px-5 py-2.5 rounded-lg font-poppins font-bold text-xs uppercase tracking-wider transition-all text-gray-400 hover:text-white flex items-center gap-2";
+                artPanel.classList.remove('hidden');
+                artPanel.classList.add('grid');
+                questPanel.classList.add('hidden');
+                questPanel.classList.remove('grid');
+            }
+        }
+
+        async function fetchGeminiWithBackoff(url, payload, maxRetries = 3) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                    if (response.status === 429 || response.status >= 500) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    const errorJson = await response.json().catch(() => ({}));
+                    throw new Error(errorJson.error?.message || `HTTP error ${response.status}`);
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+            throw new Error("Gemini API call failed after retries.");
+        }
+
+        async function generateAiQuest() {
+            const category = document.getElementById('quest-category').value;
+            const theme = document.getElementById('quest-theme').value.trim();
+            const placeholder = document.getElementById('quest-output-placeholder');
+            const loading = document.getElementById('quest-output-loading');
+            const content = document.getElementById('quest-output-content');
+            const btn = document.getElementById('btn-forge-quest');
+
+            placeholder.classList.add('hidden');
+            content.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-60', 'cursor-not-allowed');
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const userPrompt = `Forge a hardcore, creative Minecraft challenge for gaming creator Yulky Gamer.
+Category: ${category}
+Difficulty: ${currentSelectedDifficulty}
+Theme/Modifiers: ${theme || "Creator choice surprise"}
+
+Make it pulse with intense adrenaline, fair yet punishing Minecraft mechanics, and entertaining creator humor.`;
+
+            const systemInstruction = `You are the lead game master and challenge architect for Yulky Gamer's Minecraft YouTube channel (@BESTERGAMERZ99). Output ONLY structured JSON conforming to the requested schema.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            questTitle: { type: "STRING" },
+                            difficulty: { type: "STRING" },
+                            storyHook: { type: "STRING" },
+                            rules: { type: "ARRAY", items: { type: "STRING" } },
+                            winCondition: { type: "STRING" },
+                            yulkyCommentary: { type: "STRING" }
+                        },
+                        propertyOrdering: ["questTitle", "difficulty", "storyHook", "rules", "winCondition", "yulkyCommentary"]
+                    }
+                }
+            };
+
+            try {
+                const data = await fetchGeminiWithBackoff(apiUrl, payload);
+                const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawJson) throw new Error("No quest data returned.");
+                const quest = JSON.parse(rawJson);
+                latestGeneratedQuest = quest;
+
+                document.getElementById('res-quest-diff').innerText = quest.difficulty || currentSelectedDifficulty;
+                document.getElementById('res-quest-title').innerText = quest.questTitle;
+                document.getElementById('res-quest-hook').innerText = quest.storyHook;
+
+                const rulesList = document.getElementById('res-quest-rules');
+                rulesList.innerHTML = '';
+                (quest.rules || []).forEach((rule, idx) => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-start gap-2";
+                    li.innerHTML = `<span class="text-brandCyan font-mono font-bold">${idx + 1}.</span> <span>${rule}</span>`;
+                    rulesList.appendChild(li);
+                });
+
+                document.getElementById('res-quest-win').innerText = quest.winCondition;
+                document.getElementById('res-quest-quote').innerText = `"${quest.yulkyCommentary}"`;
+
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                content.classList.add('flex');
+                showToast("New Minecraft Quest forged successfully!", "success");
+            } catch (err) {
+                console.error(err);
+                loading.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                showToast("Could not forge quest right now. Please try again.", "info");
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+        }
+
+        function copyGeneratedQuest() {
+            if (!latestGeneratedQuest) return;
+            const text = `🏆 ${latestGeneratedQuest.questTitle} (${latestGeneratedQuest.difficulty})
+Hook: ${latestGeneratedQuest.storyHook}
+Rules:
+${(latestGeneratedQuest.rules || []).map((r, i) => `${i + 1}. ${r}`).join('\n')}
+Victory: ${latestGeneratedQuest.winCondition}
+Yulky Commentary: "${latestGeneratedQuest.yulkyCommentary}"`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast("Copied challenge quest to clipboard!", "success");
+            } catch (err) {
+                showToast("Failed to copy quest.", "info");
+            }
+            document.body.removeChild(ta);
+        }
+
+        function transferToSuggestionBox() {
+            if (!latestGeneratedQuest) return;
+            const themeInput = document.getElementById('suggest-theme');
+            const msgInput = document.getElementById('suggest-message');
+            if (themeInput && msgInput) {
+                themeInput.value = latestGeneratedQuest.questTitle;
+                msgInput.value = `Rules: ${(latestGeneratedQuest.rules || []).join(', ')}. Win condition: ${latestGeneratedQuest.winCondition}`;
+                window.location.hash = "#community";
+                showToast("Quest details inserted into the suggestion form!", "success");
+            }
+        }
+
+        function setArtPreset(preset) {
+            document.getElementById('ai-art-prompt').value = preset;
+        }
+
+        async function generateAiWallpaper() {
+            const promptInput = document.getElementById('ai-art-prompt');
+            const prompt = promptInput.value.trim();
+            if (!prompt) {
+                showToast("Please enter an image prompt or choose a preset.", "info");
+                return;
+            }
+
+            const placeholder = document.getElementById('art-output-placeholder');
+            const loading = document.getElementById('art-output-loading');
+            const content = document.getElementById('art-output-content');
+            const btn = document.getElementById('btn-generate-art');
+
+            placeholder.classList.add('hidden');
+            content.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btn.disabled = true;
+            btn.classList.add('opacity-60', 'cursor-not-allowed');
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+
+            const fullPrompt = `Minecraft high-resolution voxel wallpaper graphic, vibrant neon cyan and neon red highlights, dark cinematic moody atmosphere: ${prompt}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: fullPrompt }] }],
+                generationConfig: {
+                    responseModalities: ['TEXT', 'IMAGE']
+                }
+            };
+
+            try {
+                const data = await fetchGeminiWithBackoff(apiUrl, payload);
+                const base64Data = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+                const mimeType = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.mimeType || 'image/png';
+
+                if (!base64Data) throw new Error("No image data returned from model.");
+
+                const imageUrl = `data:${mimeType};base64,${base64Data}`;
+                const imgEl = document.getElementById('res-art-img');
+                const downloadLink = document.getElementById('res-art-download');
+                const captionEl = document.getElementById('res-art-caption');
+
+                imgEl.src = imageUrl;
+                downloadLink.href = imageUrl;
+                captionEl.innerText = prompt;
+
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                content.classList.add('flex');
+                showToast("Concept artwork rendered!", "success");
+            } catch (err) {
+                console.error(err);
+                loading.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                showToast("Image generation failed. Try a different prompt.", "info");
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-60', 'cursor-not-allowed');
+            }
+        }
+
+        function copyArtPrompt() {
+            const prompt = document.getElementById('ai-art-prompt').value;
+            if (!prompt) return;
+            const ta = document.createElement('textarea');
+            ta.value = prompt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast("Prompt copied to clipboard!", "success");
+        }
+
+        let copilotChatHistory = [];
+
+        function toggleAiCopilot() {
+            const drawer = document.getElementById('ai-copilot-drawer');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function askCopilotPredefined(question) {
+            document.getElementById('ai-chat-input').value = question;
+            handleCopilotSubmit(new Event('submit'));
+        }
+
+        async function handleCopilotSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatMessages = document.getElementById('ai-chat-messages');
+
+            // Append User message
+            const userMsgEl = document.createElement('div');
+            userMsgEl.className = "flex items-start justify-end gap-2.5";
+            userMsgEl.innerHTML = `
+                <div class="p-3 rounded-2xl rounded-tr-sm bg-brandRed/20 border border-brandRed/40 text-white text-sm leading-relaxed max-w-[85%]">
+                    ${escapeHtml(message)}
+                </div>
+                <div class="w-7 h-7 rounded bg-brandCyan/20 text-brandCyan flex items-center justify-center text-xs flex-shrink-0 mt-0.5 border border-brandCyan/30">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            `;
+            chatMessages.appendChild(userMsgEl);
+            input.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Typing indicator
+            const typingEl = document.createElement('div');
+            typingEl.id = 'copilot-typing';
+            typingEl.className = "flex items-start gap-2.5";
+            typingEl.innerHTML = `
+                <div class="w-7 h-7 rounded bg-brandRed/20 text-brandRed flex items-center justify-center text-xs flex-shrink-0 mt-0.5 border border-brandRed/30">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                <div class="p-3 rounded-2xl rounded-tl-sm bg-white/5 border border-white/10 text-gray-400 text-xs flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brandCyan animate-ping"></span>
+                    <span>Strategizing tactical response...</span>
+                </div>
+            `;
+            chatMessages.appendChild(typingEl);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Format for Gemini API
+            copilotChatHistory.push({ role: "user", parts: [{ text: message }] });
+
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `You are Yulky AI Co-Pilot, the high-energy, battle-tested Minecraft co-host and survival strategist for Yulky Gamer (@BESTERGAMERZ99).
+You speak with authentic gaming enthusiasm, concise clarity, and deep Minecraft knowledge (Vanilla mechanics, Redstone, Battle Pie server strategies, Day 1 survival, mob defenses, and parkour clutches).
+Keep answers punchy, helpful, formatted with bullet points where appropriate, and stay strictly within safe gaming/Minecraft topics.`;
+
+            const payload = {
+                contents: copilotChatHistory,
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const data = await fetchGeminiWithBackoff(apiUrl, payload);
+                const botReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "GG! I couldn't formulate a response right now. Try rephrasing!";
+
+                copilotChatHistory.push({ role: "model", parts: [{ text: botReply }] });
+
+                const typingNode = document.getElementById('copilot-typing');
+                if (typingNode) typingNode.remove();
+
+                const botMsgEl = document.createElement('div');
+                botMsgEl.className = "flex items-start gap-2.5";
+                botMsgEl.innerHTML = `
+                    <div class="w-7 h-7 rounded bg-brandRed/20 text-brandRed flex items-center justify-center text-xs flex-shrink-0 mt-0.5 border border-brandRed/30">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div class="p-3 rounded-2xl rounded-tl-sm bg-white/5 border border-white/10 text-gray-200 text-sm leading-relaxed max-w-[85%] whitespace-pre-line">
+                        ${escapeHtml(botReply)}
+                    </div>
+                `;
+                chatMessages.appendChild(botMsgEl);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } catch (err) {
+                console.error(err);
+                const typingNode = document.getElementById('copilot-typing');
+                if (typingNode) typingNode.remove();
+
+                const errorMsgEl = document.createElement('div');
+                errorMsgEl.className = "flex items-start gap-2.5";
+                errorMsgEl.innerHTML = `
+                    <div class="w-7 h-7 rounded bg-red-900/40 text-red-400 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-red-950/20 border border-red-500/30 text-red-300 text-xs max-w-[85%]">
+                        Failed to reach Gemini network. Please try again in a moment!
+                    </div>
+                `;
+                chatMessages.appendChild(errorMsgEl);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.innerText = text;
+            return div.innerHTML;
+        }
+    </script>
+
+    <script>
+        /**
+         * =========================================================================
+         * AMBIENT EMBER PARTICLES CANVAS
+         * =========================================================================
+         */
+        (function initEmbers() {
+            const canvas = document.getElementById('ember-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            const particles = [];
+            const particleCount = 45;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2 + 1,
+                    speedY: Math.random() * -0.6 - 0.2,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    color: Math.random() > 0.5 ? 'rgba(255, 0, 51, ' : 'rgba(0, 229, 255, ',
+                    opacity: Math.random() * 0.5 + 0.2
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.opacity + ')';
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color + '0.8)';
+                    ctx.fill();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        /**
+         * =========================================================================
+         * REALISTIC 3D MINECRAFT VOXEL DIAMOND SWORD (THREE.JS)
+         * - Authentic 16x16 Minecraft item matrix extruded into volumetric voxels
+         * - PBR Diamond specular sheen with chamfered geometry
+         * - Interactive 360° mouse/touch orbit rotation
+         * - Toggleable Sharpness V Enchanted Glint
+         * =========================================================================
+         */
+        let sword3DScene, sword3DCamera, sword3DRenderer, swordVoxelGroup;
+        let isSwordEnchanted = false;
+        let swordMaterials = {};
+        let isDraggingSword = false;
+        let previousMousePosition = { x: 0, y: 0 };
+        let swordTargetRotation = { x: 0.15, y: -0.45 };
+        let swordBaseIdleTime = 0;
+
+        function initRealistic3DSword() {
+            const canvas = document.getElementById('sword-3d-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            const container = canvas.parentElement;
+            const width = container.clientWidth || 360;
+            const height = container.clientHeight || 360;
+
+            sword3DScene = new THREE.Scene();
+            sword3DCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+            sword3DCamera.position.set(0, 0, 4.4);
+
+            sword3DRenderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true,
+                antialias: true,
+                powerPreference: 'high-performance'
+            });
+            sword3DRenderer.setSize(width, height);
+            sword3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Cinematic Three-Point Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+            sword3DScene.add(ambientLight);
+
+            const cyanKeyLight = new THREE.DirectionalLight(0x00E5FF, 1.8);
+            cyanKeyLight.position.set(3, 4, 3);
+            sword3DScene.add(cyanKeyLight);
+
+            const redRimLight = new THREE.DirectionalLight(0xFF0033, 1.4);
+            redRimLight.position.set(-3, -2, -2);
+            sword3DScene.add(redRimLight);
+
+            const topSpecLight = new THREE.PointLight(0xffffff, 1.2, 10);
+            topSpecLight.position.set(0, 3, 2);
+            sword3DScene.add(topSpecLight);
+
+            // Realistic Minecraft PBR Materials
+            swordMaterials = {
+                outline: new THREE.MeshStandardMaterial({
+                    color: 0x061A19,
+                    roughness: 0.8,
+                    metalness: 0.2
+                }),
+                diamondShadow: new THREE.MeshStandardMaterial({
+                    color: 0x0E4B47,
+                    roughness: 0.25,
+                    metalness: 0.45
+                }),
+                diamondBase: new THREE.MeshStandardMaterial({
+                    color: 0x2DFBE8,
+                    roughness: 0.15,
+                    metalness: 0.55,
+                    emissive: 0x0A5A53,
+                    emissiveIntensity: 0.25
+                }),
+                diamondBright: new THREE.MeshStandardMaterial({
+                    color: 0x5CF8E5,
+                    roughness: 0.1,
+                    metalness: 0.6,
+                    emissive: 0x1AEAD7,
+                    emissiveIntensity: 0.35
+                }),
+                diamondSpecular: new THREE.MeshStandardMaterial({
+                    color: 0xB9FFFF,
+                    roughness: 0.05,
+                    metalness: 0.8,
+                    emissive: 0x7FFFFF,
+                    emissiveIntensity: 0.5
+                }),
+                woodDark: new THREE.MeshStandardMaterial({
+                    color: 0x3B2313,
+                    roughness: 0.9,
+                    metalness: 0.05
+                }),
+                woodBase: new THREE.MeshStandardMaterial({
+                    color: 0x59361C,
+                    roughness: 0.85,
+                    metalness: 0.05
+                }),
+                woodLight: new THREE.MeshStandardMaterial({
+                    color: 0x84532C,
+                    roughness: 0.8,
+                    metalness: 0.05
+                })
+            };
+
+            // Build Authentic 16x16 Minecraft Diamond Sword Voxel Array
+            swordVoxelGroup = new THREE.Group();
+
+            /**
+             * Voxel Types:
+             * 0: Empty
+             * 1: Outline (#061A19)
+             * 2: Diamond Shadow (#0E4B47)
+             * 3: Diamond Base (#2DFBE8)
+             * 4: Diamond Bright (#5CF8E5)
+             * 5: Diamond Specular (#B9FFFF)
+             * 6: Wood Dark (#3B2313)
+             * 7: Wood Base (#59361C)
+             * 8: Wood Light (#84532C)
+             */
+            const voxelGrid = [
+                // Y=15 (Tip)
+                [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1],
+                // Y=14
+                [0,0,0,0,0,0,0,0,0,0,0,0,0,1,5,1],
+                // Y=13
+                [0,0,0,0,0,0,0,0,0,0,0,0,1,4,3,1],
+                // Y=12
+                [0,0,0,0,0,0,0,0,0,0,0,1,5,4,2,1],
+                // Y=11
+                [0,0,0,0,0,0,0,0,0,0,1,5,4,3,2,0],
+                // Y=10
+                [0,0,0,0,0,0,0,0,0,1,4,4,3,2,1,0],
+                // Y=9
+                [0,0,0,0,0,0,0,0,1,5,4,3,2,1,0,0],
+                // Y=8
+                [0,0,0,0,0,0,0,1,4,4,3,2,1,0,0,0],
+                // Y=7
+                [0,0,0,0,0,1,1,4,4,3,2,1,0,0,0,0],
+                // Y=6 (Guard upper)
+                [0,0,0,0,1,3,2,1,3,2,1,0,0,0,0,0],
+                // Y=5 (Guard center)
+                [0,0,0,1,3,4,3,1,8,1,0,0,0,0,0,0],
+                // Y=4 (Handle upper)
+                [0,0,1,3,2,1,7,8,1,0,0,0,0,0,0,0],
+                // Y=3 (Handle center)
+                [0,1,3,2,1,6,7,1,0,0,0,0,0,0,0,0],
+                // Y=2 (Handle lower)
+                [1,3,2,1,6,1,0,0,0,0,0,0,0,0,0,0],
+                // Y=1 (Pommel)
+                [1,4,3,1,0,0,0,0,0,0,0,0,0,0,0,0],
+                // Y=0 (Base cap)
+                [0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+            ];
+
+            const voxelSize = 0.12;
+            const bladeThickness = 0.18;
+            const hiltThickness = 0.22;
+            const boxGeoBlade = new THREE.BoxGeometry(voxelSize, voxelSize, bladeThickness);
+            const boxGeoHilt = new THREE.BoxGeometry(voxelSize, voxelSize, hiltThickness);
+
+            for (let r = 0; r < 16; r++) {
+                const yPos = (7.5 - r) * voxelSize;
+                for (let c = 0; c < 16; c++) {
+                    const code = voxelGrid[r][c];
+                    if (code === 0) continue;
+
+                    let mat;
+                    let isHilt = false;
+                    switch (code) {
+                        case 1: mat = swordMaterials.outline; break;
+                        case 2: mat = swordMaterials.diamondShadow; break;
+                        case 3: mat = swordMaterials.diamondBase; break;
+                        case 4: mat = swordMaterials.diamondBright; break;
+                        case 5: mat = swordMaterials.diamondSpecular; break;
+                        case 6: mat = swordMaterials.woodDark; isHilt = true; break;
+                        case 7: mat = swordMaterials.woodBase; isHilt = true; break;
+                        case 8: mat = swordMaterials.woodLight; isHilt = true; break;
+                    }
+
+                    const xPos = (c - 7.5) * voxelSize;
+                    const mesh = new THREE.Mesh(isHilt ? boxGeoHilt : boxGeoBlade, mat);
+                    mesh.position.set(xPos, yPos, 0);
+
+                    // Slightly bevel the diamond spine forward for realistic blade ridge
+                    if (code === 4 || code === 5) {
+                        mesh.position.z += 0.02;
+                    }
+
+                    swordVoxelGroup.add(mesh);
+                }
+            }
+
+            // Center and angle the sword like the iconic Minecraft diagonal hand hold
+            swordVoxelGroup.rotation.z = -Math.PI / 4;
+            swordVoxelGroup.rotation.y = swordTargetRotation.y;
+            swordVoxelGroup.rotation.x = swordTargetRotation.x;
+            sword3DScene.add(swordVoxelGroup);
+
+            // Orbit & Drag Listeners
+            function onDown(clientX, clientY) {
+                isDraggingSword = true;
+                previousMousePosition = { x: clientX, y: clientY };
+            }
+            function onMove(clientX, clientY) {
+                if (!isDraggingSword) return;
+                const deltaX = clientX - previousMousePosition.x;
+                const deltaY = clientY - previousMousePosition.y;
+
+                swordTargetRotation.y += deltaX * 0.012;
+                swordTargetRotation.x += deltaY * 0.012;
+
+                previousMousePosition = { x: clientX, y: clientY };
+            }
+            function onUp() {
+                isDraggingSword = false;
+            }
+
+            canvas.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onUp);
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) onDown(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            window.addEventListener('touchend', onUp);
+
+            // Responsive resize
+            window.addEventListener('resize', () => {
+                const w = container.clientWidth || 360;
+                const h = container.clientHeight || 360;
+                sword3DCamera.aspect = w / h;
+                sword3DCamera.updateProjectionMatrix();
+                sword3DRenderer.setSize(w, h);
+            });
+
+            // Start Render Loop
+            function animateSword() {
+                requestAnimationFrame(animateSword);
+
+                swordBaseIdleTime += 0.02;
+
+                // Idle floating bob when user isn't vigorously dragging
+                if (!isDraggingSword) {
+                    swordVoxelGroup.position.y = Math.sin(swordBaseIdleTime) * 0.08;
+                    swordTargetRotation.y += 0.003; // Gentle ambient spin
+                }
+
+                // Smooth rotation damping
+                swordVoxelGroup.rotation.y += (swordTargetRotation.y - swordVoxelGroup.rotation.y) * 0.08;
+                swordVoxelGroup.rotation.x += (swordTargetRotation.x - swordVoxelGroup.rotation.x) * 0.08;
+
+                // Pulsing shimmer if enchanted
+                if (isEnchantedStateActive()) {
+                    const shimmer = (Math.sin(swordBaseIdleTime * 3) + 1) * 0.35 + 0.3;
+                    swordMaterials.diamondBase.emissiveIntensity = shimmer;
+                    swordMaterials.diamondBright.emissiveIntensity = shimmer * 1.3;
+                }
+
+                sword3DRenderer.render(sword3DScene, sword3DCamera);
+            }
+            animateSword();
+        }
+
+        function isEnchantedStateActive() {
+            return isSwordEnchanted;
+        }
+
+        function toggleSwordEnchantment() {
+            isSwordEnchanted = !isSwordEnchanted;
+            const btn = document.getElementById('btn-toggle-enchant');
+            const label = document.getElementById('enchant-label');
+            const status = document.getElementById('sword-status-text');
+
+            if (isSwordEnchanted) {
+                // Purple Enchanted Glint (Sharpness V + Fire Aspect)
+                swordMaterials.diamondBase.color.setHex(0xA855F7);
+                swordMaterials.diamondBase.emissive.setHex(0x7E22CE);
+                swordMaterials.diamondBright.color.setHex(0xC084FC);
+                swordMaterials.diamondBright.emissive.setHex(0xA855F7);
+                swordMaterials.diamondSpecular.color.setHex(0xF3E8FF);
+                swordMaterials.diamondShadow.color.setHex(0x581C87);
+
+                btn.classList.add('bg-purple-900', 'border-purple-400');
+                label.innerText = "SHARPNESS V 🔥";
+                status.innerText = "ENCHANTED DIAMOND SWORD (SHARPNESS V)";
+                showToast("✨ Applied Sharpness V & Fire Aspect Enchantment!", "success");
+            } else {
+                // Reset to Natural Diamond Cyan
+                swordMaterials.diamondBase.color.setHex(0x2DFBE8);
+                swordMaterials.diamondBase.emissive.setHex(0x0A5A53);
+                swordMaterials.diamondBase.emissiveIntensity = 0.25;
+
+                swordMaterials.diamondBright.color.setHex(0x5CF8E5);
+                swordMaterials.diamondBright.emissive.setHex(0x1AEAD7);
+                swordMaterials.diamondBright.emissiveIntensity = 0.35;
+
+                swordMaterials.diamondSpecular.color.setHex(0xB9FFFF);
+                swordMaterials.diamondShadow.color.setHex(0x0E4B47);
+
+                btn.classList.remove('bg-purple-900', 'border-purple-400');
+                label.innerText = "ENCHANT GLINT";
+                status.innerText = "REALISTIC 3D DIAMOND SWORD";
+                showToast("Reverted to Pure Diamond Blade", "info");
+            }
+        }
+
+        function resetSwordCamera() {
+            swordTargetRotation = { x: 0.15, y: -0.45 };
+            showToast("Camera angle reset to default", "info");
+        }
+
+        window.onload = function () {
+            initRealistic3DSword();
+        };
+
+        /**
+         * =========================================================================
+         * MODAL VIDEO PLAYER CONTROLS
+         * Supports both standard videos and 9:16 Shorts with genuine YouTube Embeds
+         * =========================================================================
+         */
+        function openVideoPlayer(videoId, isShort = false) {
+            const modal = document.getElementById('video-modal');
+            const titleEl = document.getElementById('modal-video-title');
+            const tagEl = document.getElementById('modal-video-tag');
+            const linkEl = document.getElementById('modal-external-link');
+            const container = document.getElementById('modal-player-container');
+
+            // Find matching item from config
+            const item = window.YULKY_CONFIG.longFormVideos.find(v => v.id === videoId) || 
+                         window.YULKY_CONFIG.shortsList.find(s => s.id === videoId);
+
+            const title = item ? item.title : "Watch on Yulky Gamer";
+            const targetUrl = isShort ? `https://youtube.com/shorts/${videoId}` : `https://youtu.be/${videoId}`;
+
+            titleEl.innerText = title;
+            tagEl.innerText = isShort ? "YouTube Short" : "Minecraft Gameplay";
+            linkEl.href = targetUrl;
+
+            // Generate YouTube Embed with autoplay enabled safely
+            container.innerHTML = `
+                <iframe 
+                    class="w-full h-full border-0" 
+                    src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1" 
+                    title="${title}" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            const container = document.getElementById('modal-player-container');
+            container.innerHTML = ''; // Stops playback
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close on ESC or clicking outside
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeVideoModal();
+        });
+        document.getElementById('video-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'video-modal') closeVideoModal();
+        });
+
+        /**
+         * =========================================================================
+         * COPY CREATOR TAG / NOTIFICATIONS
+         * =========================================================================
+         */
+        function copyChannelTag() {
+            const tag = "@BESTERGAMERZ99";
+            const textarea = document.createElement('textarea');
+            textarea.value = tag;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied creator tag: ${tag} to clipboard!`, 'success');
+            } catch (err) {
+                showToast(`Channel handle: ${tag}`, 'info');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function handleSuggestion(e) {
+            e.preventDefault();
+            const name = document.getElementById('suggest-name').value;
+            showToast(`Thank you, ${name}! Your challenge idea has been recorded for Yulky Gamer.`, 'success');
+            document.getElementById('suggestion-form').reset();
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const isSuccess = type === 'success';
+            const icon = isSuccess ? 'fa-check-circle text-brandCyan' : 'fa-circle-info text-brandRed';
+            const borderColor = isSuccess ? 'border-brandCyan/50' : 'border-brandRed/50';
+
+            toast.className = `p-4 rounded-xl glass-panel border ${borderColor} shadow-2xl flex items-center gap-3 text-white font-poppins text-xs transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto max-w-sm`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icon} text-base"></i>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 300);
+            }, 3500);
+        }
+
+        /**
+         * Mobile Nav Hamburger toggle
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    } else {
+                        menuIcon.classList.remove('fa-bars');
+                        menuIcon.classList.add('fa-xmark');
+                    }
+                });
+
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    });
+                });
+            }
+
+            const yr = document.getElementById('current-year');
+            if (yr) yr.innerText = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
